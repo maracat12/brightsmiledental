@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dental Implants | Bright Smile Dental</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Playfair+Display:wght@400;600;700&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root { --blue-deep: #0a2540; --blue-mid: #1a6fbf; --blue-light: #2e9cef; --blue-pale: #e8f4fd; --accent: #00c9a7; --white: #ffffff; --gray-50: #f8fafc; --gray-100: #f1f5f9; --gray-300: #cbd5e1; --gray-500: #64748b; --gray-700: #334155; --shadow-sm: 0 2px 8px rgba(10,37,64,.08); --shadow-md: 0 8px 30px rgba(10,37,64,.12); --shadow-lg: 0 20px 60px rgba(10,37,64,.18); --radius: 14px; --transition: .35s cubic-bezier(.4,0,.2,1); }
+    html { scroll-behavior: smooth; } body { font-family: 'Inter', sans-serif; color: var(--gray-700); background: var(--white); overflow-x: hidden; }
+    .reveal { opacity: 0; transform: translateY(40px); transition: opacity .7s ease, transform .7s ease; } .reveal.visible { opacity: 1; transform: translateY(0); }
+    .reveal-left { opacity: 0; transform: translateX(-50px); transition: opacity .7s ease, transform .7s ease; } .reveal-right { opacity: 0; transform: translateX(50px); transition: opacity .7s ease, transform .7s ease; }
+    .reveal-left.visible, .reveal-right.visible { opacity: 1; transform: translateX(0); }
+    nav { position: fixed; top: 0; left: 0; right: 0; z-index: 1000; display: flex; align-items: center; justify-content: space-between; padding: 0 5%; height: 72px; background: rgba(255,255,255,.92); backdrop-filter: blur(12px); border-bottom: 1px solid rgba(10,37,64,.07); transition: box-shadow var(--transition); }
+    nav.scrolled { box-shadow: var(--shadow-md); }
+    .nav-logo { display: flex; align-items: center; gap: 10px; font-family: 'Playfair Display', serif; font-size: 1.4rem; font-weight: 700; color: var(--blue-deep); text-decoration: none; } .nav-logo span { color: var(--blue-light); }
+    .logo-icon { width: 38px; height: 38px; background: linear-gradient(135deg, var(--blue-mid), var(--blue-light)); border-radius: 10px; display: flex; align-items: center; justify-content: center; color: #fff; font-size: 1.1rem; }
+    .nav-links { display: flex; align-items: center; gap: 36px; list-style: none; }
+    .nav-links a { text-decoration: none; color: var(--gray-700); font-weight: 500; font-size: .9rem; position: relative; padding-bottom: 3px; transition: color var(--transition); }
+    .nav-links a::after { content: ''; position: absolute; bottom: 0; left: 0; width: 0; height: 2px; background: var(--blue-light); transition: width var(--transition); }
+    .nav-links a:hover { color: var(--blue-light); } .nav-links a:hover::after { width: 100%; }
+    .btn { display: inline-flex; align-items: center; gap: 8px; padding: 12px 26px; border-radius: 50px; font-weight: 600; font-size: .9rem; cursor: pointer; text-decoration: none; border: none; transition: transform var(--transition), box-shadow var(--transition); }
+    .btn-primary { background: linear-gradient(135deg, var(--blue-mid), var(--blue-light)); color: #fff; box-shadow: 0 4px 18px rgba(46,156,239,.35); } .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 8px 28px rgba(46,156,239,.5); }
+    .btn-outline { background: transparent; color: var(--white); border: 2px solid rgba(255,255,255,.7); } .btn-outline:hover { background: rgba(255,255,255,.15); transform: translateY(-2px); }
+    .btn-dark { background: var(--blue-deep); color: #fff; box-shadow: 0 4px 18px rgba(10,37,64,.3); } .btn-dark:hover { transform: translateY(-2px); box-shadow: 0 8px 28px rgba(10,37,64,.4); }
+    .nav-actions { display: flex; align-items: center; gap: 10px; }
+    .lang-toggle { padding: 6px 14px; border-radius: 50px; border: 1.5px solid var(--blue-mid); background: transparent; color: var(--blue-mid); font-weight: 700; font-size: .8rem; cursor: pointer; transition: all var(--transition); white-space: nowrap; font-family: inherit; }
+    .lang-toggle:hover { background: var(--blue-mid); color: #fff; }
+    .hamburger { display: none; flex-direction: column; gap: 5px; cursor: pointer; padding: 6px; } .hamburger span { display: block; width: 24px; height: 2px; background: var(--gray-700); border-radius: 2px; transition: var(--transition); }
+    .hamburger.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); } .hamburger.open span:nth-child(2) { opacity: 0; } .hamburger.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+    #svc-hero { min-height: 68vh; background: linear-gradient(135deg, #0a2540 0%, #1a2f4a 45%, #1e4d7a 75%, #4a9b8e 100%); display: flex; align-items: center; position: relative; overflow: hidden; padding: 110px 5% 70px; }
+    .hero-bg-shapes { position: absolute; inset: 0; overflow: hidden; pointer-events: none; }
+    .shape { position: absolute; border-radius: 50%; background: rgba(255,255,255,.04); animation: float 8s ease-in-out infinite; }
+    .shape-1 { width: 500px; height: 500px; top: -150px; right: -100px; } .shape-2 { width: 280px; height: 280px; bottom: -80px; left: -60px; animation-delay: 3s; } .shape-3 { width: 180px; height: 180px; top: 40%; right: 18%; animation-delay: 1.5s; }
+    @keyframes float { 0%,100%{transform:translateY(0) scale(1)} 50%{transform:translateY(-20px) scale(1.03)} }
+    @keyframes slideDown { from{opacity:0;transform:translateY(-20px)} to{opacity:1;transform:translateY(0)} }
+    @keyframes pulse { 0%,100%{box-shadow:0 0 0 3px rgba(0,201,167,.25)} 50%{box-shadow:0 0 0 6px rgba(0,201,167,.1)} }
+    .breadcrumb { display: flex; align-items: center; gap: 8px; font-size: .82rem; color: rgba(255,255,255,.6); margin-bottom: 20px; position: relative; z-index: 2; animation: slideDown .6s ease both; }
+    .breadcrumb a { color: rgba(255,255,255,.75); text-decoration: none; transition: color var(--transition); } .breadcrumb a:hover { color: #fff; } .breadcrumb span { color: rgba(255,255,255,.4); }
+    .hero-content { position: relative; z-index: 2; max-width: 640px; }
+    .hero-badge { display: inline-flex; align-items: center; gap: 8px; background: rgba(255,255,255,.12); color: rgba(255,255,255,.9); border: 1px solid rgba(255,255,255,.2); border-radius: 50px; padding: 7px 18px; font-size: .82rem; font-weight: 600; letter-spacing: .05em; margin-bottom: 20px; backdrop-filter: blur(6px); animation: slideDown .8s ease both; }
+    .hero-badge .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 0 3px rgba(0,201,167,.25); animation: pulse 2s infinite; }
+    .hero-title { font-family: 'Playfair Display', serif; font-size: clamp(2.2rem, 4.5vw, 3.4rem); font-weight: 700; line-height: 1.15; color: var(--white); margin-bottom: 18px; }
+    .hero-title .accent { color: var(--accent); }
+    .hero-subtitle { font-size: 1.05rem; color: rgba(255,255,255,.78); line-height: 1.75; margin-bottom: 34px; max-width: 520px; }
+    .hero-cta { display: flex; gap: 16px; flex-wrap: wrap; margin-bottom: 46px; }
+    .hero-stats { display: flex; gap: 36px; flex-wrap: wrap; padding-top: 28px; border-top: 1px solid rgba(255,255,255,.15); }
+    .stat { color: var(--white); } .stat-number { font-size: 1.7rem; font-weight: 800; display: block; } .stat-label { font-size: .76rem; color: rgba(255,255,255,.65); font-weight: 500; text-transform: uppercase; letter-spacing: .06em; }
+    section { padding: 88px 5%; }
+    .section-tag { display: inline-block; color: var(--blue-mid); background: var(--blue-pale); border-radius: 50px; padding: 5px 16px; font-size: .78rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; margin-bottom: 14px; }
+    .section-title { font-family: 'Playfair Display', serif; font-size: clamp(1.7rem, 3vw, 2.4rem); font-weight: 700; color: var(--blue-deep); line-height: 1.25; margin-bottom: 16px; }
+    .section-sub { font-size: 1rem; color: var(--gray-500); line-height: 1.75; max-width: 560px; }
+    .section-header { margin-bottom: 54px; } .center { text-align: center; } .center .section-sub { margin: 0 auto; }
+    #overview { background: var(--white); }
+    .overview-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 72px; align-items: center; }
+    .overview-visual { border-radius: 24px; overflow: hidden; box-shadow: var(--shadow-lg); aspect-ratio: 4/3; background: linear-gradient(135deg, #e8f4fd, #c5e8e2); display: flex; align-items: center; justify-content: center; text-align: center; }
+    .visual-placeholder .big-icon { font-size: 6rem; display: block; margin-bottom: 12px; } .visual-placeholder p { color: var(--blue-mid); font-weight: 600; font-size: .95rem; opacity: .75; }
+    .overview-features { display: flex; flex-direction: column; gap: 18px; margin: 28px 0; }
+    .feature-item { display: flex; gap: 14px; }
+    .feature-check { width: 26px; height: 26px; border-radius: 50%; flex-shrink: 0; margin-top: 2px; background: linear-gradient(135deg, var(--blue-mid), var(--blue-light)); color: #fff; display: flex; align-items: center; justify-content: center; font-size: .75rem; }
+    .feature-item h4 { font-size: .95rem; font-weight: 600; color: var(--blue-deep); margin-bottom: 3px; } .feature-item p { font-size: .85rem; color: var(--gray-500); line-height: 1.6; }
+    #how-it-works { background: var(--gray-50); }
+    .steps-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 28px; }
+    .step-card { background: var(--white); border-radius: 20px; padding: 32px 26px; box-shadow: var(--shadow-sm); border: 1px solid var(--gray-100); position: relative; overflow: hidden; transition: transform var(--transition), box-shadow var(--transition); }
+    .step-card:hover { transform: translateY(-6px); box-shadow: var(--shadow-md); }
+    .step-num { font-size: 3.5rem; font-weight: 800; line-height: 1; color: var(--blue-pale); margin-bottom: 16px; display: block; }
+    .step-icon { font-size: 1.8rem; margin-bottom: 12px; display: block; }
+    .step-card h3 { font-size: 1rem; font-weight: 700; color: var(--blue-deep); margin-bottom: 8px; } .step-card p { font-size: .87rem; color: var(--gray-500); line-height: 1.65; }
+    .step-duration { display: inline-block; margin-top: 12px; font-size: .76rem; font-weight: 600; color: var(--blue-mid); background: var(--blue-pale); padding: 3px 10px; border-radius: 50px; }
+    #benefits { background: var(--white); }
+    .benefits-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 24px; }
+    .benefit-card { background: var(--gray-50); border-radius: 18px; padding: 30px 26px; border: 1px solid var(--gray-100); transition: transform var(--transition), box-shadow var(--transition), background var(--transition); }
+    .benefit-card:hover { transform: translateY(-5px); box-shadow: var(--shadow-md); background: var(--white); }
+    .benefit-icon { width: 54px; height: 54px; border-radius: 14px; display: flex; align-items: center; justify-content: center; font-size: 1.5rem; margin-bottom: 16px; background: #e6faf7; }
+    .benefit-card h3 { font-size: 1rem; font-weight: 700; color: var(--blue-deep); margin-bottom: 8px; } .benefit-card p { font-size: .87rem; color: var(--gray-500); line-height: 1.65; }
+    #pricing { background: var(--gray-50); }
+    .pricing-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 28px; align-items: start; }
+    .pricing-card { background: var(--white); border-radius: 24px; padding: 38px 32px; box-shadow: var(--shadow-sm); border: 2px solid var(--gray-100); transition: transform var(--transition), box-shadow var(--transition); position: relative; }
+    .pricing-card:hover { transform: translateY(-6px); box-shadow: var(--shadow-md); }
+    .pricing-card.popular { border-color: var(--blue-mid); box-shadow: 0 8px 40px rgba(26,111,191,.18); }
+    .popular-badge { position: absolute; top: -14px; left: 50%; transform: translateX(-50%); background: linear-gradient(135deg, var(--blue-mid), var(--blue-light)); color: #fff; font-size: .75rem; font-weight: 700; padding: 5px 18px; border-radius: 50px; white-space: nowrap; }
+    .pricing-name { font-size: .85rem; font-weight: 700; color: var(--blue-mid); text-transform: uppercase; letter-spacing: .08em; margin-bottom: 10px; }
+    .pricing-price { font-size: 2.6rem; font-weight: 800; color: var(--blue-deep); line-height: 1; margin-bottom: 6px; } .pricing-price span { font-size: 1rem; font-weight: 500; color: var(--gray-500); }
+    .pricing-desc { font-size: .87rem; color: var(--gray-500); margin-bottom: 28px; line-height: 1.6; }
+    .pricing-features { list-style: none; display: flex; flex-direction: column; gap: 12px; margin-bottom: 30px; }
+    .pricing-features li { display: flex; gap: 10px; font-size: .88rem; color: var(--gray-700); align-items: flex-start; } .pricing-features li::before { content: '✓'; color: var(--accent); font-weight: 700; flex-shrink: 0; }
+    .pricing-btn { width: 100%; justify-content: center; border-radius: 12px; padding: 14px; }
+    #faq { background: var(--white); }
+    .faq-list { max-width: 780px; margin: 0 auto; display: flex; flex-direction: column; gap: 14px; }
+    .faq-item { border: 1.5px solid var(--gray-100); border-radius: 16px; overflow: hidden; transition: border-color var(--transition), box-shadow var(--transition); }
+    .faq-item.open { border-color: var(--blue-mid); box-shadow: 0 4px 20px rgba(26,111,191,.1); }
+    .faq-q { width: 100%; background: none; border: none; cursor: pointer; display: flex; align-items: center; justify-content: space-between; padding: 22px 26px; text-align: left; gap: 16px; }
+    .faq-q span { font-size: .97rem; font-weight: 600; color: var(--blue-deep); }
+    .faq-icon { width: 28px; height: 28px; border-radius: 50%; flex-shrink: 0; background: var(--blue-pale); color: var(--blue-mid); display: flex; align-items: center; justify-content: center; font-size: 1.1rem; font-weight: 700; transition: transform var(--transition), background var(--transition); }
+    .faq-item.open .faq-icon { transform: rotate(45deg); background: var(--blue-mid); color: #fff; }
+    .faq-a { max-height: 0; overflow: hidden; transition: max-height .4s ease; padding: 0 26px; }
+    .faq-a p { font-size: .92rem; color: var(--gray-500); line-height: 1.75; padding-bottom: 22px; }
+    .faq-item.open .faq-a { max-height: 300px; }
+    #cta-contact { background: linear-gradient(135deg, var(--blue-deep) 0%, #0e3a6e 100%); position: relative; overflow: hidden; }
+    .cta-contact-grid { display: grid; grid-template-columns: 1fr 1.4fr; gap: 64px; align-items: start; position: relative; z-index: 2; }
+    .cta-info .section-tag { background: rgba(255,255,255,.12); color: rgba(255,255,255,.9); } .cta-info .section-title { color: var(--white); } .cta-info .section-sub { color: rgba(255,255,255,.7); max-width: 380px; }
+    .contact-details { margin-top: 32px; display: flex; flex-direction: column; gap: 20px; }
+    .contact-item { display: flex; gap: 14px; align-items: flex-start; }
+    .contact-icon { width: 44px; height: 44px; border-radius: 12px; background: rgba(255,255,255,.1); border: 1px solid rgba(255,255,255,.15); display: flex; align-items: center; justify-content: center; font-size: 1.1rem; flex-shrink: 0; transition: background var(--transition); }
+    .contact-item:hover .contact-icon { background: rgba(255,255,255,.18); } .contact-item h4 { color: rgba(255,255,255,.6); font-size: .75rem; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; margin-bottom: 3px; } .contact-item p { color: var(--white); font-size: .9rem; font-weight: 500; }
+    .contact-form-wrap { background: var(--white); border-radius: 24px; padding: 40px 36px; box-shadow: var(--shadow-lg); }
+    .form-title { font-family: 'Playfair Display', serif; font-size: 1.4rem; font-weight: 700; color: var(--blue-deep); margin-bottom: 26px; }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    .form-group { margin-bottom: 18px; } .form-group label { display: block; font-size: .82rem; font-weight: 600; color: var(--gray-700); margin-bottom: 7px; }
+    .form-group input, .form-group select, .form-group textarea { width: 100%; padding: 12px 15px; border: 1.5px solid var(--gray-300); border-radius: 10px; font-family: inherit; font-size: .9rem; color: var(--gray-700); background: var(--gray-50); outline: none; appearance: none; transition: border-color var(--transition), box-shadow var(--transition), background var(--transition); }
+    .form-group input:focus, .form-group select:focus, .form-group textarea:focus { border-color: var(--blue-mid); box-shadow: 0 0 0 4px rgba(26,111,191,.12); background: var(--white); }
+    .form-group textarea { resize: vertical; min-height: 100px; }
+    .form-submit { width: 100%; padding: 14px; font-size: 1rem; border-radius: 12px; justify-content: center; }
+    .form-success { display: none; text-align: center; padding: 24px; color: var(--blue-mid); font-weight: 600; } .form-success .check { font-size: 2.5rem; margin-bottom: 10px; display: block; }
+    footer { background: var(--blue-deep); color: rgba(255,255,255,.7); padding: 60px 5% 30px; }
+    .footer-grid { display: grid; grid-template-columns: 2fr 1fr 1fr 1.2fr; gap: 48px; margin-bottom: 48px; }
+    .footer-brand .nav-logo { margin-bottom: 16px; } .footer-brand p { font-size: .88rem; line-height: 1.7; max-width: 280px; }
+    .footer-social { display: flex; gap: 10px; margin-top: 20px; }
+    .social-btn { width: 38px; height: 38px; border-radius: 10px; background: rgba(255,255,255,.08); border: 1px solid rgba(255,255,255,.12); display: flex; align-items: center; justify-content: center; color: rgba(255,255,255,.7); text-decoration: none; font-size: .9rem; transition: background var(--transition), color var(--transition), transform var(--transition); }
+    .social-btn:hover { background: var(--blue-mid); color: #fff; transform: translateY(-2px); }
+    .footer-col h4 { color: var(--white); font-size: .9rem; font-weight: 700; margin-bottom: 18px; } .footer-col ul { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+    .footer-col ul li a { color: rgba(255,255,255,.65); text-decoration: none; font-size: .87rem; transition: color var(--transition), padding-left var(--transition); display: inline-block; } .footer-col ul li a:hover { color: var(--blue-light); padding-left: 4px; }
+    .footer-hours { display: flex; flex-direction: column; gap: 8px; } .hour-row { display: flex; justify-content: space-between; font-size: .84rem; } .hour-row .day { color: rgba(255,255,255,.5); } .hour-row .time { color: rgba(255,255,255,.85); font-weight: 500; }
+    .footer-bottom { border-top: 1px solid rgba(255,255,255,.08); padding-top: 24px; display: flex; align-items: center; justify-content: space-between; font-size: .82rem; flex-wrap: wrap; gap: 12px; } .footer-bottom a { color: var(--blue-light); text-decoration: none; }
+    #scrollTop { position: fixed; bottom: 30px; right: 30px; z-index: 999; width: 46px; height: 46px; border-radius: 12px; background: linear-gradient(135deg, var(--blue-mid), var(--blue-light)); color: #fff; border: none; cursor: pointer; font-size: 1.1rem; display: flex; align-items: center; justify-content: center; box-shadow: 0 4px 16px rgba(46,156,239,.4); opacity: 0; pointer-events: none; transition: opacity var(--transition), transform var(--transition); }
+    #scrollTop.show { opacity: 1; pointer-events: all; } #scrollTop:hover { transform: translateY(-3px); }
+    @media (max-width: 900px) { .hamburger { display: flex; } .nav-menu { position: fixed; top: 72px; left: 0; right: 0; background: rgba(255,255,255,.97); backdrop-filter: blur(12px); padding: 24px 5% 32px; transform: translateY(-110%); opacity: 0; transition: transform var(--transition), opacity var(--transition); border-bottom: 1px solid var(--gray-100); box-shadow: var(--shadow-md); } .nav-menu.open { transform: translateY(0); opacity: 1; } .nav-links { flex-direction: column; gap: 0; } .nav-links li { border-bottom: 1px solid var(--gray-100); } .nav-links a { display: block; padding: 14px 0; font-size: 1rem; } .nav-links a::after { display: none; } .nav-cta { margin-top: 16px; } .overview-grid { grid-template-columns: 1fr; gap: 36px; } .cta-contact-grid { grid-template-columns: 1fr; gap: 36px; } .footer-grid { grid-template-columns: 1fr 1fr; gap: 36px; } .form-row { grid-template-columns: 1fr; } }
+    @media (max-width: 600px) { section { padding: 68px 5%; } .footer-grid { grid-template-columns: 1fr; } .contact-form-wrap { padding: 28px 20px; } .hero-stats { gap: 20px; } }
+  </style>
+</head>
+<body>
+<nav id="navbar">
+  <a class="nav-logo" href="bright-smile-dental.html"><div class="logo-icon">🦷</div>Bright<span>Smile</span></a>
+  <div class="nav-menu" id="navMenu">
+    <ul class="nav-links">
+      <li><a href="bright-smile-dental.html#services" data-en="Services" data-el="Υπηρεσίες">Services</a></li>
+      <li><a href="about-us.html" data-en="About" data-el="Σχετικά">About</a></li>
+      <li><a href="patient-reviews.html" data-en="Reviews" data-el="Κριτικές">Reviews</a></li>
+      <li><a href="#cta-contact" data-en="Contact" data-el="Επικοινωνία">Contact</a></li>
+    </ul>
+  </div>
+  <div class="nav-actions">
+    <button class="lang-toggle" id="langToggle" onclick="toggleLang()">ΕΛ</button>
+    <a href="#cta-contact" class="btn btn-primary nav-cta" data-en="Book Appointment" data-el="Κλείστε Ραντεβού">Book Appointment</a>
+    <div class="hamburger" id="hamburger"><span></span><span></span><span></span></div>
+  </div>
+</nav>
+
+<section id="svc-hero">
+  <div class="hero-bg-shapes"><div class="shape shape-1"></div><div class="shape shape-2"></div><div class="shape shape-3"></div></div>
+  <div class="hero-content">
+    <div class="breadcrumb"><a href="bright-smile-dental.html" data-en="Home" data-el="Αρχική">Home</a><span>›</span><a href="bright-smile-dental.html#services" data-en="Services" data-el="Υπηρεσίες">Services</a><span>›</span> <span data-en="Dental Implants" data-el="Οδοντικά Εμφυτεύματα">Dental Implants</span></div>
+    <div class="hero-badge"><span class="dot"></span> <span data-en="Permanent Tooth Replacement" data-el="Μόνιμη Αντικατάσταση Δοντιών">Permanent Tooth Replacement</span></div>
+    <h1 class="hero-title" data-en="Dental<br><span class='accent'>Implants</span>" data-el="Οδοντικά<br><span class='accent'>Εμφυτεύματα</span>">Dental<br><span class="accent">Implants</span></h1>
+    <p class="hero-subtitle" data-en="Replace missing teeth with a solution that looks, feels, and functions exactly like your natural teeth — built to last a lifetime with a 98% success rate." data-el="Αντικαταστήστε τα ελλείποντα δόντια με μια λύση που μοιάζει, αισθάνεται και λειτουργεί ακριβώς όπως τα φυσικά σας δόντια — κατασκευασμένη να διαρκέσει μια ζωή με ποσοστό επιτυχίας 98%.">Replace missing teeth with a solution that looks, feels, and functions exactly like your natural teeth — built to last a lifetime with a 98% success rate.</p>
+    <div class="hero-cta">
+      <a href="#cta-contact" class="btn btn-primary" data-en="🔩 Book a Consultation" data-el="🔩 Κλείστε Συμβουλευτική">🔩 Book a Consultation</a>
+      <a href="#how-it-works" class="btn btn-outline" data-en="The Process →" data-el="Η Διαδικασία →">The Process →</a>
+    </div>
+    <div class="hero-stats">
+      <div class="stat"><span class="stat-number">98%</span><span class="stat-label" data-en="Success Rate" data-el="Ποσοστό Επιτυχίας">Success Rate</span></div>
+      <div class="stat"><span class="stat-number">Life</span><span class="stat-label" data-en="Long Solution" data-el="Μακρόχρονη Λύση">Long Solution</span></div>
+      <div class="stat"><span class="stat-number">3D</span><span class="stat-label" data-en="Precision Planning" data-el="Ακριβής Σχεδιασμός">Precision Planning</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="overview">
+  <div class="overview-grid">
+    <div class="reveal-left">
+      <span class="section-tag" data-en="What Are Implants" data-el="Τι Είναι τα Εμφυτεύματα">What Are Implants</span>
+      <h2 class="section-title" data-en="The Gold Standard for Missing Teeth" data-el="Το Χρυσό Πρότυπο για Ελλείποντα Δόντια">The Gold Standard for Missing Teeth</h2>
+      <p class="section-sub" data-en="A dental implant is a small titanium post surgically placed into the jawbone, acting as an artificial tooth root. It fuses with your bone in a process called osseointegration, creating an unshakeable foundation for a natural-looking porcelain crown above the gum line." data-el="Ένα οδοντικό εμφύτευμα είναι ένας μικρός τιτάνιος κοχλίας που τοποθετείται χειρουργικά στο σαγόνι, λειτουργώντας ως τεχνητή ρίζα δοντιού. Συγχωνεύεται με το οστό σε μια διαδικασία που ονομάζεται οστεοενσωμάτωση, δημιουργώντας μια αδιάσειστη βάση για μια φυσική κεραμική κορόνα.">A dental implant is a small titanium post surgically placed into the jawbone, acting as an artificial tooth root. It fuses with your bone in a process called osseointegration, creating an unshakeable foundation for a natural-looking porcelain crown above the gum line.</p>
+      <div class="overview-features">
+        <div class="feature-item"><div class="feature-check">✓</div><div><h4 data-en="Titanium Implant Post" data-el="Τιτάνιος Κοχλίας Εμφυτεύματος">Titanium Implant Post</h4><p data-en="Biocompatible titanium integrates with your jawbone, providing the same support as a natural tooth root." data-el="Βιοσυμβατό τιτάνιο ενσωματώνεται στο σαγόνι σας, παρέχοντας την ίδια στήριξη με μια φυσική ρίζα δοντιού.">Biocompatible titanium integrates with your jawbone, providing the same support as a natural tooth root.</p></div></div>
+        <div class="feature-item"><div class="feature-check">✓</div><div><h4 data-en="Custom Porcelain Crown" data-el="Εξατομικευμένη Κεραμική Κορόνα">Custom Porcelain Crown</h4><p data-en="Matched precisely to the shape, size, and colour of your surrounding teeth for a completely natural appearance." data-el="Ταιριασμένη ακριβώς στο σχήμα, το μέγεθος και το χρώμα των γύρω δοντιών σας για εντελώς φυσική εμφάνιση.">Matched precisely to the shape, size, and colour of your surrounding teeth for a completely natural appearance.</p></div></div>
+        <div class="feature-item"><div class="feature-check">✓</div><div><h4 data-en="3D Treatment Planning" data-el="Τρισδιάστατος Σχεδιασμός Θεραπείας">3D Treatment Planning</h4><p data-en="Cone beam CT scanning maps your jaw anatomy in 3D so every implant is placed with surgical precision." data-el="Η τομογραφία Cone Beam CT χαρτογραφεί την ανατομία του σαγονιού σας σε 3D ώστε κάθε εμφύτευμα να τοποθετείται με χειρουργική ακρίβεια.">Cone beam CT scanning maps your jaw anatomy in 3D so every implant is placed with surgical precision.</p></div></div>
+        <div class="feature-item"><div class="feature-check">✓</div><div><h4 data-en="Bone Preservation" data-el="Διατήρηση Οστού">Bone Preservation</h4><p data-en="Unlike dentures or bridges, implants stimulate the jawbone and prevent the bone loss that follows tooth extraction." data-el="Σε αντίθεση με τις οδοντοστοιχίες ή τις γέφυρες, τα εμφυτεύματα διεγείρουν το οστό του σαγονιού και αποτρέπουν την οστική απώλεια που ακολουθεί την εξαγωγή.">Unlike dentures or bridges, implants stimulate the jawbone and prevent the bone loss that follows tooth extraction.</p></div></div>
+      </div>
+      <a href="#cta-contact" class="btn btn-dark" data-en="Book Free Consultation →" data-el="Κλείστε Δωρεάν Συμβουλευτική →">Book Free Consultation →</a>
+    </div>
+    <div class="overview-visual reveal-right">
+      <div class="visual-placeholder"><span class="big-icon">🔩</span><p>Dental Implant Treatment</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="how-it-works">
+  <div class="section-header center reveal">
+    <span class="section-tag" data-en="The Journey" data-el="Το Ταξίδι">The Journey</span>
+    <h2 class="section-title" data-en="Your Implant Process, Step by Step" data-el="Η Διαδικασία Εμφυτεύματος, Βήμα Βήμα">Your Implant Process, Step by Step</h2>
+    <p class="section-sub" data-en="From consultation to final crown, the complete implant journey is carefully managed by our specialist team to ensure the best possible outcome." data-el="Από τη συμβουλευτική έως την τελική κορόνα, το πλήρες ταξίδι εμφυτεύματος διαχειρίζεται προσεκτικά από την εξειδικευμένη ομάδα μας για τα καλύτερα δυνατά αποτελέσματα.">From consultation to final crown, the complete implant journey is carefully managed by our specialist team to ensure the best possible outcome.</p>
+  </div>
+  <div class="steps-grid">
+    <div class="step-card reveal" style="transition-delay:.05s"><span class="step-num">01</span><span class="step-icon">🔬</span><h3 data-en="Consultation &amp; 3D Scan" data-el="Συμβουλευτική &amp; Τρισδιάστατη Σάρωση">Consultation & 3D Scan</h3><p data-en="We assess your bone density, gum health, and anatomy using a 3D cone beam CT scan to confirm suitability and plan placement precisely." data-el="Αξιολογούμε την οστική σας πυκνότητα, υγεία ούλων και ανατομία με τρισδιάστατη τομογραφία για να επιβεβαιώσουμε την καταλληλότητα και να σχεδιάσουμε την τοποθέτηση ακριβώς.">We assess your bone density, gum health, and anatomy using a 3D cone beam CT scan to confirm suitability and plan placement precisely.</p><span class="step-duration" data-en="Approx. 60 min" data-el="Περίπου 60 λεπτά">Approx. 60 min</span></div>
+    <div class="step-card reveal" style="transition-delay:.1s"><span class="step-num">02</span><span class="step-icon">🦷</span><h3 data-en="Implant Placement" data-el="Τοποθέτηση Εμφυτεύματος">Implant Placement</h3><p data-en="Under local anaesthesia, the titanium post is placed into the jawbone through a small, precisely planned incision. Most patients report minimal discomfort." data-el="Υπό τοπική αναισθησία, ο τιτάνιος κοχλίας τοποθετείται στο οστό του σαγονιού μέσω μικρής τομής. Οι περισσότεροι ασθενείς αναφέρουν ελάχιστη δυσφορία.">Under local anaesthesia, the titanium post is placed into the jawbone through a small, precisely planned incision. Most patients report minimal discomfort.</p><span class="step-duration" data-en="60–90 min" data-el="60–90 λεπτά">60–90 min</span></div>
+    <div class="step-card reveal" style="transition-delay:.15s"><span class="step-num">03</span><span class="step-icon">⏳</span><h3 data-en="Osseointegration" data-el="Οστεοενσωμάτωση">Osseointegration</h3><p data-en="Over 3–6 months, the titanium post fuses with your jawbone in a natural process called osseointegration, forming a permanent, solid foundation." data-el="Σε διάστημα 3–6 μηνών, ο τιτάνιος κοχλίας συγχωνεύεται με το σαγόνι σας σε μια φυσική διαδικασία που ονομάζεται οστεοενσωμάτωση, σχηματίζοντας μόνιμη, σταθερή βάση.">Over 3–6 months, the titanium post fuses with your jawbone in a natural process called osseointegration, forming a permanent, solid foundation.</p><span class="step-duration" data-en="3–6 months" data-el="3–6 μήνες">3–6 months</span></div>
+    <div class="step-card reveal" style="transition-delay:.2s"><span class="step-num">04</span><span class="step-icon">🔧</span><h3 data-en="Abutment Fitting" data-el="Τοποθέτηση Αξεσουάρ">Abutment Fitting</h3><p data-en="A small connector piece called an abutment is attached to the integrated implant post. This is what the final crown will attach to." data-el="Ένα μικρό εξάρτημα σύνδεσης που ονομάζεται αξεσουάρ συνδέεται με τον ενσωματωμένο κοχλία. Σε αυτό θα συνδεθεί η τελική κορόνα.">A small connector piece called an abutment is attached to the integrated implant post. This is what the final crown will attach to.</p><span class="step-duration" data-en="30 min" data-el="30 λεπτά">30 min</span></div>
+    <div class="step-card reveal" style="transition-delay:.25s"><span class="step-num">05</span><span class="step-icon">🎨</span><h3 data-en="Crown Fabrication" data-el="Κατασκευή Κορόνας">Crown Fabrication</h3><p data-en="Digital impressions of your mouth are taken so our lab can craft a porcelain crown perfectly matched to your natural teeth in shape and colour." data-el="Λαμβάνονται ψηφιακές αποτυπώσεις του στόματός σας ώστε το εργαστήριο μας να δημιουργήσει κεραμική κορόνα που ταιριάζει τέλεια στα φυσικά σας δόντια σε σχήμα και χρώμα.">Digital impressions of your mouth are taken so our lab can craft a porcelain crown perfectly matched to your natural teeth in shape and colour.</p><span class="step-duration" data-en="2–3 weeks" data-el="2–3 εβδομάδες">2–3 weeks</span></div>
+    <div class="step-card reveal" style="transition-delay:.3s"><span class="step-num">06</span><span class="step-icon">✅</span><h3 data-en="Final Placement" data-el="Τελική Τοποθέτηση">Final Placement</h3><p data-en="Your custom crown is secured to the abutment and adjusted for perfect bite alignment. Your new tooth is complete — indistinguishable from the real thing." data-el="Η εξατομικευμένη κορόνα σας στερεώνεται στο αξεσουάρ και ρυθμίζεται για τέλεια στοίχιση σύγκλεισης. Το νέο σας δόντι είναι έτοιμο — αδιάκριτο από το πραγματικό.">Your custom crown is secured to the abutment and adjusted for perfect bite alignment. Your new tooth is complete — indistinguishable from the real thing.</p><span class="step-duration" data-en="45 min" data-el="45 λεπτά">45 min</span></div>
+  </div>
+</section>
+
+<section id="benefits">
+  <div class="section-header center reveal">
+    <span class="section-tag">Why Implants</span>
+    <h2 class="section-title">The Benefits of Dental Implants</h2>
+    <p class="section-sub">Implants outperform every other tooth replacement option in durability, function, aesthetics, and long-term value.</p>
+  </div>
+  <div class="benefits-grid">
+    <div class="benefit-card reveal" style="transition-delay:.05s"><div class="benefit-icon">💪</div><h3>Permanent Solution</h3><p>With proper care, implants last a lifetime — far outlasting dentures (5–10 years) or bridges (10–15 years).</p></div>
+    <div class="benefit-card reveal" style="transition-delay:.1s"><div class="benefit-icon">🦷</div><h3>Natural Feel & Function</h3><p>Implants bite, chew, and feel identical to natural teeth. Eat anything you want without restriction or discomfort.</p></div>
+    <div class="benefit-card reveal" style="transition-delay:.15s"><div class="benefit-icon">🦴</div><h3>Preserves Jawbone</h3><p>The titanium post stimulates the jawbone just like a natural root, preventing the bone shrinkage that follows tooth loss.</p></div>
+    <div class="benefit-card reveal" style="transition-delay:.2s"><div class="benefit-icon">🌟</div><h3>Natural Appearance</h3><p>Custom-crafted porcelain crowns match your existing teeth so perfectly that even your dentist can't tell the difference.</p></div>
+    <div class="benefit-card reveal" style="transition-delay:.25s"><div class="benefit-icon">🧹</div><h3>Easy Maintenance</h3><p>No special cleaning routines — just brush and floss like normal teeth. No adhesives, no soaking, no hassle.</p></div>
+    <div class="benefit-card reveal" style="transition-delay:.3s"><div class="benefit-icon">😁</div><h3>Restored Confidence</h3><p>Speak, smile, and laugh freely — no slipping, clicking, or self-consciousness. Your smile is yours again.</p></div>
+  </div>
+</section>
+
+<section id="pricing">
+  <div class="section-header center reveal">
+    <span class="section-tag">Investment</span>
+    <h2 class="section-title">Transparent Implant Pricing</h2>
+    <p class="section-sub">We believe in clear, upfront pricing with no hidden fees. Flexible payment plans are available to make implants accessible.</p>
+  </div>
+  <div class="pricing-grid">
+    <div class="pricing-card reveal" style="transition-delay:.05s">
+      <div class="pricing-name">Single Implant</div>
+      <div class="pricing-price">$2,400 <span>/ tooth</span></div>
+      <div class="pricing-desc">Complete single-tooth replacement including implant post, abutment, and custom crown.</div>
+      <ul class="pricing-features"><li>3D cone beam CT scan</li><li>Titanium implant post</li><li>Abutment connector</li><li>Custom porcelain crown</li><li>5-year crown warranty</li></ul>
+      <a href="#cta-contact" class="btn btn-dark pricing-btn">Book Consultation</a>
+    </div>
+    <div class="pricing-card popular reveal" style="transition-delay:.1s">
+      <div class="popular-badge">⭐ Most Chosen</div>
+      <div class="pricing-name">Multiple Implants</div>
+      <div class="pricing-price">$1,950 <span>/ tooth</span></div>
+      <div class="pricing-desc">Discounted per-implant rate when replacing 3 or more teeth in the same treatment plan.</div>
+      <ul class="pricing-features"><li>Everything in Single Implant</li><li>Volume pricing discount</li><li>Implant-supported bridge option</li><li>Sedation available</li><li>Staged payment plan</li><li>Lifetime implant guarantee</li></ul>
+      <a href="#cta-contact" class="btn btn-primary pricing-btn">Get a Quote</a>
+    </div>
+    <div class="pricing-card reveal" style="transition-delay:.15s">
+      <div class="pricing-name">Full-Arch / All-on-4</div>
+      <div class="pricing-price">$19,500 <span>/ arch</span></div>
+      <div class="pricing-desc">Replace a full arch of teeth with just 4 strategically placed implants supporting a fixed prosthesis.</div>
+      <ul class="pricing-features"><li>Full treatment planning & scans</li><li>4 implants per arch</li><li>Fixed implant bridge</li><li>Same-day provisional teeth</li><li>Full sedation included</li><li>Lifetime implant guarantee</li></ul>
+      <a href="#cta-contact" class="btn btn-dark pricing-btn">Learn More</a>
+    </div>
+  </div>
+  <p style="text-align:center;margin-top:28px;font-size:.85rem;color:var(--gray-500);">Most dental insurance plans provide partial coverage for implants. Interest-free payment plans available. Free consultations every Tuesday.</p>
+</section>
+
+<section id="faq">
+  <div class="section-header center reveal">
+    <span class="section-tag">FAQ</span>
+    <h2 class="section-title">Implant Questions Answered</h2>
+    <p class="section-sub">Everything you need to know before taking the first step toward a permanent smile restoration.</p>
+  </div>
+  <div class="faq-list">
+    <div class="faq-item"><button class="faq-q"><span>How long does the full implant process take?</span><div class="faq-icon">+</div></button><div class="faq-a"><p>The complete process typically takes 3–9 months from consultation to final crown. The largest variable is osseointegration — the 3–6 month healing period where the implant fuses with your jawbone. Patients with good bone density on the shorter end. In some cases, same-day teeth (immediate loading) may be possible.</p></div></div>
+    <div class="faq-item"><button class="faq-q"><span>Is the implant surgery painful?</span><div class="faq-icon">+</div></button><div class="faq-a"><p>The procedure is performed under local anaesthesia so you won't feel pain during surgery. Afterwards, most patients describe the discomfort as less than expected — similar to having a tooth extracted. We provide post-operative pain management, and most patients return to normal activities within 2–3 days.</p></div></div>
+    <div class="faq-item"><button class="faq-q"><span>What is the success rate of dental implants?</span><div class="faq-icon">+</div></button><div class="faq-a"><p>Dental implants have a 97–98% long-term success rate, making them the most reliable tooth replacement option available. The small percentage of failures are almost always identifiable early and can be retreated. Non-smoking patients with good bone density and oral hygiene have the highest success rates.</p></div></div>
+    <div class="faq-item"><button class="faq-q"><span>Am I a suitable candidate for dental implants?</span><div class="faq-icon">+</div></button><div class="faq-a"><p>Most healthy adults are excellent candidates. You need sufficient jawbone density to support the post, healthy gums, and good general health. Conditions like uncontrolled diabetes or active periodontal disease need to be managed first. Smokers can still get implants but have higher complication risk — we'll discuss this in your consultation.</p></div></div>
+    <div class="faq-item"><button class="faq-q"><span>How do I care for my dental implant?</span><div class="faq-icon">+</div></button><div class="faq-a"><p>Caring for implants is virtually identical to caring for natural teeth — brush twice daily, floss once daily, and attend regular check-ups and cleanings. The implant post itself cannot decay, but the surrounding gum and bone still need protection. Avoid chewing ice or very hard objects.</p></div></div>
+  </div>
+</section>
+
+<section id="cta-contact">
+  <div class="hero-bg-shapes"><div class="shape shape-1"></div><div class="shape shape-2"></div></div>
+  <div class="cta-contact-grid">
+    <div class="cta-info reveal-left">
+      <span class="section-tag">Free Consultation</span>
+      <h2 class="section-title">Take the First Step Today</h2>
+      <p class="section-sub">Book a free implant consultation and find out if you're a candidate. Our specialist will answer every question and walk you through a personalised treatment plan.</p>
+      <div class="contact-details">
+        <div class="contact-item"><div class="contact-icon">📍</div><div><h4>Location</h4><p>123 Bright Street, Suite 400<br>New York, NY 10001</p></div></div>
+        <div class="contact-item"><div class="contact-icon">📞</div><div><h4>Phone</h4><p>(212) 555-0198</p></div></div>
+        <div class="contact-item"><div class="contact-icon">🕐</div><div><h4>Hours</h4><p>Mon–Fri: 8am–7pm · Sat: 9am–5pm</p></div></div>
+      </div>
+    </div>
+    <div class="contact-form-wrap reveal-right">
+      <div class="form-title">Book a Free Implant Consultation</div>
+      <form id="appointmentForm" novalidate>
+        <div class="form-row">
+          <div class="form-group"><label for="fname">First Name *</label><input type="text" id="fname" placeholder="Jane" required /></div>
+          <div class="form-group"><label for="lname">Last Name *</label><input type="text" id="lname" placeholder="Smith" required /></div>
+        </div>
+        <div class="form-row">
+          <div class="form-group"><label for="email">Email *</label><input type="email" id="email" placeholder="jane@example.com" required /></div>
+          <div class="form-group"><label for="phone">Phone</label><input type="tel" id="phone" placeholder="(212) 555-0100" /></div>
+        </div>
+        <div class="form-group"><label for="service">I'm interested in</label>
+          <select id="service"><option value="Dental Implants" selected>Dental Implants</option><option>Single Implant</option><option>Multiple Implants</option><option>All-on-4 / Full Arch</option></select>
+        </div>
+        <div class="form-group"><label for="date">Preferred Date</label><input type="date" id="date" /></div>
+        <div class="form-group"><label for="message">Notes</label><textarea id="message" placeholder="How many teeth are missing? Any relevant medical history…"></textarea></div>
+        <button type="submit" class="btn btn-primary form-submit">🔩 Book Free Consultation</button>
+      </form>
+      <div class="form-success" id="formSuccess"><span class="check">🎉</span><strong>Consultation request received!</strong><br><span style="font-size:.88rem;color:var(--gray-500);font-weight:400;">We'll confirm within 24 hours.</span></div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-grid">
+    <div class="footer-brand"><a class="nav-logo" href="bright-smile-dental.html"><div class="logo-icon">🦷</div>Bright<span>Smile</span></a><p>Dedicated to delivering exceptional dental care in a warm, welcoming environment.</p><div class="footer-social"><a class="social-btn" href="#">f</a><a class="social-btn" href="#">in</a><a class="social-btn" href="#">𝕏</a><a class="social-btn" href="#">▶</a></div></div>
+    <div class="footer-col"><h4>Services</h4><ul><li><a href="teeth-cleaning.html">Teeth Cleaning</a></li><li><a href="teeth-whitening.html">Teeth Whitening</a></li><li><a href="dental-implants.html">Dental Implants</a></li><li><a href="braces-aligners.html">Braces &amp; Aligners</a></li><li><a href="emergency-care.html">Emergency Care</a></li><li><a href="cosmetic-dentistry.html">Cosmetic Dentistry</a></li></ul></div>
+    <div class="footer-col"><h4 data-en="Clinic" data-el="Κλινική">Clinic</h4><ul><li><a href="about-us.html" data-en="About Us" data-el="Σχετικά με εμάς">About Us</a></li><li><a href="our-team.html" data-en="Our Team" data-el="Η Ομάδα μας">Our Team</a></li><li><a href="patient-reviews.html" data-en="Patient Reviews" data-el="Κριτικές Ασθενών">Patient Reviews</a></li><li><a href="insurance-payment.html" data-en="Insurance &amp; Payment" data-el="Ασφάλεια &amp; Πληρωμές">Insurance &amp; Payment</a></li><li><a href="patient-portal.html" data-en="Patient Portal" data-el="Πύλη Ασθενών">Patient Portal</a></li></ul></div>
+    <div class="footer-col"><h4>Opening Hours</h4><div class="footer-hours"><div class="hour-row"><span class="day">Mon – Wed</span><span class="time">8am – 7pm</span></div><div class="hour-row"><span class="day">Thu – Fri</span><span class="time">8am – 6pm</span></div><div class="hour-row"><span class="day">Saturday</span><span class="time">9am – 5pm</span></div><div class="hour-row"><span class="day">Sunday</span><span class="time">Closed</span></div></div></div>
+  </div>
+  <div class="footer-bottom"><span>© 2026 Bright Smile Dental. All rights reserved.</span><span><a href="#">Privacy Policy</a> &nbsp;·&nbsp; <a href="#">Terms of Service</a></span></div>
+</footer>
+<button id="scrollTop">↑</button>
+<script>
+  let lang = localStorage.getItem('bsd-lang') || 'en';
+  function toggleLang() { lang = lang === 'en' ? 'el' : 'en'; localStorage.setItem('bsd-lang', lang); applyLang(); }
+  function applyLang() {
+    document.querySelectorAll('[data-en]').forEach(el => {
+      if (el.querySelector('[data-en]')) return;
+      const val = el.getAttribute('data-' + lang) || el.getAttribute('data-en');
+      if (val && val.includes('<')) el.innerHTML = val; else el.textContent = val || '';
+    });
+    document.querySelectorAll('[data-en-ph]').forEach(el => { el.placeholder = el.getAttribute('data-' + lang + '-ph') || el.getAttribute('data-en-ph'); });
+    const btn = document.getElementById('langToggle'); if (btn) btn.textContent = lang === 'en' ? 'ΕΛ' : 'EN';
+    document.documentElement.lang = lang === 'el' ? 'el' : 'en';
+  }
+  if (lang === 'el') applyLang();
+
+  const navbar = document.getElementById('navbar');
+  window.addEventListener('scroll', () => { navbar.classList.toggle('scrolled', window.scrollY > 40); document.getElementById('scrollTop').classList.toggle('show', window.scrollY > 400); }, { passive: true });
+  const hamburger = document.getElementById('hamburger'); const navMenu = document.getElementById('navMenu');
+  hamburger.addEventListener('click', () => { hamburger.classList.toggle('open'); navMenu.classList.toggle('open'); });
+  navMenu.querySelectorAll('a').forEach(a => a.addEventListener('click', () => { hamburger.classList.remove('open'); navMenu.classList.remove('open'); }));
+  const observer = new IntersectionObserver(entries => entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); }), { threshold: 0.12 });
+  document.querySelectorAll('.reveal, .reveal-left, .reveal-right').forEach(el => observer.observe(el));
+  document.getElementById('scrollTop').addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+  document.querySelectorAll('.faq-item').forEach(item => { item.querySelector('.faq-q').addEventListener('click', () => { const isOpen = item.classList.contains('open'); document.querySelectorAll('.faq-item').forEach(i => i.classList.remove('open')); if (!isOpen) item.classList.add('open'); }); });
+  document.getElementById('appointmentForm').addEventListener('submit', function(e) { e.preventDefault(); const fname = document.getElementById('fname').value.trim(); const email = document.getElementById('email').value.trim(); if (!fname || !email) { [document.getElementById('fname'), document.getElementById('email')].forEach(el => { if (!el.value.trim()) { el.style.borderColor = '#ef4444'; el.addEventListener('input', () => el.style.borderColor = '', { once: true }); } }); return; } this.style.display = 'none'; document.getElementById('formSuccess').style.display = 'block'; });
+  document.getElementById('date').setAttribute('min', new Date().toISOString().split('T')[0]);
+</script>
+</body>
+</html>

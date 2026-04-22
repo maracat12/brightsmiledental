@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Braces & Clear Aligners | Bright Smile Dental</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Playfair+Display:wght@400;600;700&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root { --blue-deep: #0a2540; --blue-mid: #1a6fbf; --blue-light: #2e9cef; --blue-pale: #e8f4fd; --accent: #00c9a7; --white: #ffffff; --gray-50: #f8fafc; --gray-100: #f1f5f9; --gray-300: #cbd5e1; --gray-500: #64748b; --gray-700: #334155; --shadow-sm: 0 2px 8px rgba(10,37,64,.08); --shadow-md: 0 8px 30px rgba(10,37,64,.12); --shadow-lg: 0 20px 60px rgba(10,37,64,.18); --radius: 14px; --transition: .35s cubic-bezier(.4,0,.2,1); }
+    html { scroll-behavior: smooth; } body { font-family: 'Inter', sans-serif; color: var(--gray-700); background: var(--white); overflow-x: hidden; }
+    .reveal { opacity: 0; transform: translateY(40px); transition: opacity .7s ease, transform .7s ease; } .reveal.visible { opacity: 1; transform: translateY(0); }
+    .reveal-left { opacity: 0; transform: translateX(-50px); transition: opacity .7s ease, transform .7s ease; } .reveal-right { opacity: 0; transform: translateX(50px); transition: opacity .7s ease, transform .7s ease; }
+    .reveal-left.visible, .reveal-right.visible { opacity: 1; transform: translateX(0); }
+    nav { position: fixed; top: 0; left: 0; right: 0; z-index: 1000; display: flex; align-items: center; justify-content: space-between; padding: 0 5%; height: 72px; background: rgba(255,255,255,.92); backdrop-filter: blur(12px); border-bottom: 1px solid rgba(10,37,64,.07); transition: box-shadow var(--transition); }
+    nav.scrolled { box-shadow: var(--shadow-md); }
+    .nav-logo { display: flex; align-items: center; gap: 10px; font-family: 'Playfair Display', serif; font-size: 1.4rem; font-weight: 700; color: var(--blue-deep); text-decoration: none; } .nav-logo span { color: var(--blue-light); }
+    .logo-icon { width: 38px; height: 38px; background: linear-gradient(135deg, var(--blue-mid), var(--blue-light)); border-radius: 10px; display: flex; align-items: center; justify-content: center; color: #fff; font-size: 1.1rem; }
+    .nav-links { display: flex; align-items: center; gap: 36px; list-style: none; }
+    .nav-links a { text-decoration: none; color: var(--gray-700); font-weight: 500; font-size: .9rem; position: relative; padding-bottom: 3px; transition: color var(--transition); }
+    .nav-links a::after { content: ''; position: absolute; bottom: 0; left: 0; width: 0; height: 2px; background: var(--blue-light); transition: width var(--transition); }
+    .nav-links a:hover { color: var(--blue-light); } .nav-links a:hover::after { width: 100%; }
+    .btn { display: inline-flex; align-items: center; gap: 8px; padding: 12px 26px; border-radius: 50px; font-weight: 600; font-size: .9rem; cursor: pointer; text-decoration: none; border: none; transition: transform var(--transition), box-shadow var(--transition); }
+    .btn-primary { background: linear-gradient(135deg, var(--blue-mid), var(--blue-light)); color: #fff; box-shadow: 0 4px 18px rgba(46,156,239,.35); } .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 8px 28px rgba(46,156,239,.5); }
+    .btn-outline { background: transparent; color: var(--white); border: 2px solid rgba(255,255,255,.7); } .btn-outline:hover { background: rgba(255,255,255,.15); transform: translateY(-2px); }
+    .btn-dark { background: var(--blue-deep); color: #fff; box-shadow: 0 4px 18px rgba(10,37,64,.3); } .btn-dark:hover { transform: translateY(-2px); box-shadow: 0 8px 28px rgba(10,37,64,.4); }
+    .nav-actions { display: flex; align-items: center; gap: 10px; }
+    .lang-toggle { padding: 6px 14px; border-radius: 50px; border: 1.5px solid var(--blue-mid); background: transparent; color: var(--blue-mid); font-weight: 700; font-size: .8rem; cursor: pointer; transition: all var(--transition); white-space: nowrap; font-family: inherit; }
+    .lang-toggle:hover { background: var(--blue-mid); color: #fff; }
+    .hamburger { display: none; flex-direction: column; gap: 5px; cursor: pointer; padding: 6px; } .hamburger span { display: block; width: 24px; height: 2px; background: var(--gray-700); border-radius: 2px; transition: var(--transition); }
+    .hamburger.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); } .hamburger.open span:nth-child(2) { opacity: 0; } .hamburger.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+    #svc-hero { min-height: 68vh; background: linear-gradient(135deg, #0a2540 0%, #0f2d52 45%, #1a4d8a 75%, #7c3aed 100%); display: flex; align-items: center; position: relative; overflow: hidden; padding: 110px 5% 70px; }
+    .hero-bg-shapes { position: absolute; inset: 0; overflow: hidden; pointer-events: none; }
+    .shape { position: absolute; border-radius: 50%; background: rgba(255,255,255,.04); animation: float 8s ease-in-out infinite; }
+    .shape-1 { width: 500px; height: 500px; top: -150px; right: -100px; } .shape-2 { width: 280px; height: 280px; bottom: -80px; left: -60px; animation-delay: 3s; } .shape-3 { width: 180px; height: 180px; top: 40%; right: 18%; animation-delay: 1.5s; }
+    @keyframes float { 0%,100%{transform:translateY(0) scale(1)} 50%{transform:translateY(-20px) scale(1.03)} }
+    @keyframes slideDown { from{opacity:0;transform:translateY(-20px)} to{opacity:1;transform:translateY(0)} }
+    @keyframes pulse { 0%,100%{box-shadow:0 0 0 3px rgba(0,201,167,.25)} 50%{box-shadow:0 0 0 6px rgba(0,201,167,.1)} }
+    .breadcrumb { display: flex; align-items: center; gap: 8px; font-size: .82rem; color: rgba(255,255,255,.6); margin-bottom: 20px; position: relative; z-index: 2; animation: slideDown .6s ease both; }
+    .breadcrumb a { color: rgba(255,255,255,.75); text-decoration: none; transition: color var(--transition); } .breadcrumb a:hover { color: #fff; } .breadcrumb span { color: rgba(255,255,255,.4); }
+    .hero-content { position: relative; z-index: 2; max-width: 640px; }
+    .hero-badge { display: inline-flex; align-items: center; gap: 8px; background: rgba(255,255,255,.12); color: rgba(255,255,255,.9); border: 1px solid rgba(255,255,255,.2); border-radius: 50px; padding: 7px 18px; font-size: .82rem; font-weight: 600; letter-spacing: .05em; margin-bottom: 20px; backdrop-filter: blur(6px); animation: slideDown .8s ease both; }
+    .hero-badge .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 0 3px rgba(0,201,167,.25); animation: pulse 2s infinite; }
+    .hero-title { font-family: 'Playfair Display', serif; font-size: clamp(2.2rem, 4.5vw, 3.4rem); font-weight: 700; line-height: 1.15; color: var(--white); margin-bottom: 18px; }
+    .hero-title .accent { color: #c4b5fd; }
+    .hero-subtitle { font-size: 1.05rem; color: rgba(255,255,255,.78); line-height: 1.75; margin-bottom: 34px; max-width: 520px; }
+    .hero-cta { display: flex; gap: 16px; flex-wrap: wrap; margin-bottom: 46px; }
+    .hero-stats { display: flex; gap: 36px; flex-wrap: wrap; padding-top: 28px; border-top: 1px solid rgba(255,255,255,.15); }
+    .stat { color: var(--white); } .stat-number { font-size: 1.7rem; font-weight: 800; display: block; } .stat-label { font-size: .76rem; color: rgba(255,255,255,.65); font-weight: 500; text-transform: uppercase; letter-spacing: .06em; }
+    section { padding: 88px 5%; }
+    .section-tag { display: inline-block; color: var(--blue-mid); background: var(--blue-pale); border-radius: 50px; padding: 5px 16px; font-size: .78rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; margin-bottom: 14px; }
+    .section-title { font-family: 'Playfair Display', serif; font-size: clamp(1.7rem, 3vw, 2.4rem); font-weight: 700; color: var(--blue-deep); line-height: 1.25; margin-bottom: 16px; }
+    .section-sub { font-size: 1rem; color: var(--gray-500); line-height: 1.75; max-width: 560px; }
+    .section-header { margin-bottom: 54px; } .center { text-align: center; } .center .section-sub { margin: 0 auto; }
+    #overview { background: var(--white); }
+    .overview-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 72px; align-items: center; }
+    .overview-visual { border-radius: 24px; overflow: hidden; box-shadow: var(--shadow-lg); aspect-ratio: 4/3; background: linear-gradient(135deg, #f0edff, #ddd6fe); display: flex; align-items: center; justify-content: center; text-align: center; }
+    .visual-placeholder .big-icon { font-size: 6rem; display: block; margin-bottom: 12px; } .visual-placeholder p { color: var(--blue-mid); font-weight: 600; font-size: .95rem; opacity: .75; }
+    .overview-features { display: flex; flex-direction: column; gap: 18px; margin: 28px 0; }
+    .feature-item { display: flex; gap: 14px; }
+    .feature-check { width: 26px; height: 26px; border-radius: 50%; flex-shrink: 0; margin-top: 2px; background: linear-gradient(135deg, var(--blue-mid), var(--blue-light)); color: #fff; display: flex; align-items: center; justify-content: center; font-size: .75rem; }
+    .feature-item h4 { font-size: .95rem; font-weight: 600; color: var(--blue-deep); margin-bottom: 3px; } .feature-item p { font-size: .85rem; color: var(--gray-500); line-height: 1.6; }
+    /* COMPARISON TABLE */
+    #compare { background: var(--gray-50); }
+    .compare-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; }
+    .compare-card { background: var(--white); border-radius: 20px; padding: 34px 30px; box-shadow: var(--shadow-sm); border: 2px solid var(--gray-100); transition: transform var(--transition), box-shadow var(--transition); }
+    .compare-card:hover { transform: translateY(-5px); box-shadow: var(--shadow-md); }
+    .compare-card.featured { border-color: var(--blue-mid); }
+    .compare-icon { font-size: 2.5rem; margin-bottom: 16px; display: block; }
+    .compare-card h3 { font-family: 'Playfair Display', serif; font-size: 1.3rem; font-weight: 700; color: var(--blue-deep); margin-bottom: 12px; }
+    .compare-card p { font-size: .9rem; color: var(--gray-500); line-height: 1.7; margin-bottom: 20px; }
+    .compare-list { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+    .compare-list li { display: flex; gap: 10px; font-size: .87rem; color: var(--gray-700); }
+    .compare-list li::before { content: '•'; color: var(--blue-mid); font-weight: 700; flex-shrink: 0; }
+    #how-it-works { background: var(--white); }
+    .steps-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 28px; }
+    .step-card { background: var(--gray-50); border-radius: 20px; padding: 32px 26px; box-shadow: var(--shadow-sm); border: 1px solid var(--gray-100); transition: transform var(--transition), box-shadow var(--transition); }
+    .step-card:hover { transform: translateY(-6px); box-shadow: var(--shadow-md); }
+    .step-num { font-size: 3.5rem; font-weight: 800; line-height: 1; color: var(--blue-pale); margin-bottom: 16px; display: block; }
+    .step-icon { font-size: 1.8rem; margin-bottom: 12px; display: block; }
+    .step-card h3 { font-size: 1rem; font-weight: 700; color: var(--blue-deep); margin-bottom: 8px; } .step-card p { font-size: .87rem; color: var(--gray-500); line-height: 1.65; }
+    #benefits { background: var(--gray-50); }
+    .benefits-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 24px; }
+    .benefit-card { background: var(--white); border-radius: 18px; padding: 30px 26px; border: 1px solid var(--gray-100); transition: transform var(--transition), box-shadow var(--transition); }
+    .benefit-card:hover { transform: translateY(-5px); box-shadow: var(--shadow-md); }
+    .benefit-icon { width: 54px; height: 54px; border-radius: 14px; display: flex; align-items: center; justify-content: center; font-size: 1.5rem; margin-bottom: 16px; background: #f0edff; }
+    .benefit-card h3 { font-size: 1rem; font-weight: 700; color: var(--blue-deep); margin-bottom: 8px; } .benefit-card p { font-size: .87rem; color: var(--gray-500); line-height: 1.65; }
+    #pricing { background: var(--white); }
+    .pricing-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 28px; align-items: start; }
+    .pricing-card { background: var(--gray-50); border-radius: 24px; padding: 38px 32px; box-shadow: var(--shadow-sm); border: 2px solid var(--gray-100); transition: transform var(--transition), box-shadow var(--transition); position: relative; }
+    .pricing-card:hover { transform: translateY(-6px); box-shadow: var(--shadow-md); }
+    .pricing-card.popular { background: var(--white); border-color: var(--blue-mid); box-shadow: 0 8px 40px rgba(26,111,191,.18); }
+    .popular-badge { position: absolute; top: -14px; left: 50%; transform: translateX(-50%); background: linear-gradient(135deg, var(--blue-mid), var(--blue-light)); color: #fff; font-size: .75rem; font-weight: 700; padding: 5px 18px; border-radius: 50px; white-space: nowrap; }
+    .pricing-name { font-size: .85rem; font-weight: 700; color: var(--blue-mid); text-transform: uppercase; letter-spacing: .08em; margin-bottom: 10px; }
+    .pricing-price { font-size: 2.6rem; font-weight: 800; color: var(--blue-deep); line-height: 1; margin-bottom: 6px; } .pricing-price span { font-size: 1rem; font-weight: 500; color: var(--gray-500); }
+    .pricing-desc { font-size: .87rem; color: var(--gray-500); margin-bottom: 28px; line-height: 1.6; }
+    .pricing-features { list-style: none; display: flex; flex-direction: column; gap: 12px; margin-bottom: 30px; }
+    .pricing-features li { display: flex; gap: 10px; font-size: .88rem; color: var(--gray-700); align-items: flex-start; } .pricing-features li::before { content: '✓'; color: var(--accent); font-weight: 700; flex-shrink: 0; }
+    .pricing-btn { width: 100%; justify-content: center; border-radius: 12px; padding: 14px; }
+    #faq { background: var(--gray-50); }
+    .faq-list { max-width: 780px; margin: 0 auto; display: flex; flex-direction: column; gap: 14px; }
+    .faq-item { border: 1.5px solid var(--gray-100); border-radius: 16px; overflow: hidden; background: var(--white); transition: border-color var(--transition), box-shadow var(--transition); }
+    .faq-item.open { border-color: var(--blue-mid); box-shadow: 0 4px 20px rgba(26,111,191,.1); }
+    .faq-q { width: 100%; background: none; border: none; cursor: pointer; display: flex; align-items: center; justify-content: space-between; padding: 22px 26px; text-align: left; gap: 16px; }
+    .faq-q span { font-size: .97rem; font-weight: 600; color: var(--blue-deep); }
+    .faq-icon { width: 28px; height: 28px; border-radius: 50%; flex-shrink: 0; background: var(--blue-pale); color: var(--blue-mid); display: flex; align-items: center; justify-content: center; font-size: 1.1rem; font-weight: 700; transition: transform var(--transition), background var(--transition); }
+    .faq-item.open .faq-icon { transform: rotate(45deg); background: var(--blue-mid); color: #fff; }
+    .faq-a { max-height: 0; overflow: hidden; transition: max-height .4s ease; padding: 0 26px; }
+    .faq-a p { font-size: .92rem; color: var(--gray-500); line-height: 1.75; padding-bottom: 22px; }
+    .faq-item.open .faq-a { max-height: 300px; }
+    #cta-contact { background: linear-gradient(135deg, var(--blue-deep) 0%, #0e3a6e 100%); position: relative; overflow: hidden; }
+    .cta-contact-grid { display: grid; grid-template-columns: 1fr 1.4fr; gap: 64px; align-items: start; position: relative; z-index: 2; }
+    .cta-info .section-tag { background: rgba(255,255,255,.12); color: rgba(255,255,255,.9); } .cta-info .section-title { color: var(--white); } .cta-info .section-sub { color: rgba(255,255,255,.7); max-width: 380px; }
+    .contact-details { margin-top: 32px; display: flex; flex-direction: column; gap: 20px; }
+    .contact-item { display: flex; gap: 14px; align-items: flex-start; }
+    .contact-icon { width: 44px; height: 44px; border-radius: 12px; background: rgba(255,255,255,.1); border: 1px solid rgba(255,255,255,.15); display: flex; align-items: center; justify-content: center; font-size: 1.1rem; flex-shrink: 0; transition: background var(--transition); }
+    .contact-item:hover .contact-icon { background: rgba(255,255,255,.18); } .contact-item h4 { color: rgba(255,255,255,.6); font-size: .75rem; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; margin-bottom: 3px; } .contact-item p { color: var(--white); font-size: .9rem; font-weight: 500; }
+    .contact-form-wrap { background: var(--white); border-radius: 24px; padding: 40px 36px; box-shadow: var(--shadow-lg); }
+    .form-title { font-family: 'Playfair Display', serif; font-size: 1.4rem; font-weight: 700; color: var(--blue-deep); margin-bottom: 26px; }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    .form-group { margin-bottom: 18px; } .form-group label { display: block; font-size: .82rem; font-weight: 600; color: var(--gray-700); margin-bottom: 7px; }
+    .form-group input, .form-group select, .form-group textarea { width: 100%; padding: 12px 15px; border: 1.5px solid var(--gray-300); border-radius: 10px; font-family: inherit; font-size: .9rem; color: var(--gray-700); background: var(--gray-50); outline: none; appearance: none; transition: border-color var(--transition), box-shadow var(--transition), background var(--transition); }
+    .form-group input:focus, .form-group select:focus, .form-group textarea:focus { border-color: var(--blue-mid); box-shadow: 0 0 0 4px rgba(26,111,191,.12); background: var(--white); }
+    .form-group textarea { resize: vertical; min-height: 100px; }
+    .form-submit { width: 100%; padding: 14px; font-size: 1rem; border-radius: 12px; justify-content: center; }
+    .form-success { display: none; text-align: center; padding: 24px; color: var(--blue-mid); font-weight: 600; } .form-success .check { font-size: 2.5rem; margin-bottom: 10px; display: block; }
+    footer { background: var(--blue-deep); color: rgba(255,255,255,.7); padding: 60px 5% 30px; }
+    .footer-grid { display: grid; grid-template-columns: 2fr 1fr 1fr 1.2fr; gap: 48px; margin-bottom: 48px; }
+    .footer-brand .nav-logo { margin-bottom: 16px; } .footer-brand p { font-size: .88rem; line-height: 1.7; max-width: 280px; }
+    .footer-social { display: flex; gap: 10px; margin-top: 20px; }
+    .social-btn { width: 38px; height: 38px; border-radius: 10px; background: rgba(255,255,255,.08); border: 1px solid rgba(255,255,255,.12); display: flex; align-items: center; justify-content: center; color: rgba(255,255,255,.7); text-decoration: none; font-size: .9rem; transition: background var(--transition), color var(--transition), transform var(--transition); }
+    .social-btn:hover { background: var(--blue-mid); color: #fff; transform: translateY(-2px); }
+    .footer-col h4 { color: var(--white); font-size: .9rem; font-weight: 700; margin-bottom: 18px; } .footer-col ul { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+    .footer-col ul li a { color: rgba(255,255,255,.65); text-decoration: none; font-size: .87rem; transition: color var(--transition), padding-left var(--transition); display: inline-block; } .footer-col ul li a:hover { color: var(--blue-light); padding-left: 4px; }
+    .footer-hours { display: flex; flex-direction: column; gap: 8px; } .hour-row { display: flex; justify-content: space-between; font-size: .84rem; } .hour-row .day { color: rgba(255,255,255,.5); } .hour-row .time { color: rgba(255,255,255,.85); font-weight: 500; }
+    .footer-bottom { border-top: 1px solid rgba(255,255,255,.08); padding-top: 24px; display: flex; align-items: center; justify-content: space-between; font-size: .82rem; flex-wrap: wrap; gap: 12px; } .footer-bottom a { color: var(--blue-light); text-decoration: none; }
+    #scrollTop { position: fixed; bottom: 30px; right: 30px; z-index: 999; width: 46px; height: 46px; border-radius: 12px; background: linear-gradient(135deg, var(--blue-mid), var(--blue-light)); color: #fff; border: none; cursor: pointer; font-size: 1.1rem; display: flex; align-items: center; justify-content: center; box-shadow: 0 4px 16px rgba(46,156,239,.4); opacity: 0; pointer-events: none; transition: opacity var(--transition), transform var(--transition); }
+    #scrollTop.show { opacity: 1; pointer-events: all; } #scrollTop:hover { transform: translateY(-3px); }
+    @media (max-width: 900px) { .hamburger { display: flex; } .nav-menu { position: fixed; top: 72px; left: 0; right: 0; background: rgba(255,255,255,.97); backdrop-filter: blur(12px); padding: 24px 5% 32px; transform: translateY(-110%); opacity: 0; transition: transform var(--transition), opacity var(--transition); border-bottom: 1px solid var(--gray-100); box-shadow: var(--shadow-md); } .nav-menu.open { transform: translateY(0); opacity: 1; } .nav-links { flex-direction: column; gap: 0; } .nav-links li { border-bottom: 1px solid var(--gray-100); } .nav-links a { display: block; padding: 14px 0; font-size: 1rem; } .nav-links a::after { display: none; } .nav-cta { margin-top: 16px; } .overview-grid, .compare-grid { grid-template-columns: 1fr; gap: 28px; } .cta-contact-grid { grid-template-columns: 1fr; gap: 36px; } .footer-grid { grid-template-columns: 1fr 1fr; gap: 36px; } .form-row { grid-template-columns: 1fr; } }
+    @media (max-width: 600px) { section { padding: 68px 5%; } .footer-grid { grid-template-columns: 1fr; } .contact-form-wrap { padding: 28px 20px; } .hero-stats { gap: 20px; } }
+  </style>
+</head>
+<body>
+<nav id="navbar">
+  <a class="nav-logo" href="bright-smile-dental.html"><div class="logo-icon">🦷</div>Bright<span>Smile</span></a>
+  <div class="nav-menu" id="navMenu">
+    <ul class="nav-links">
+      <li><a href="bright-smile-dental.html#services" data-en="Services" data-el="Υπηρεσίες">Services</a></li>
+      <li><a href="about-us.html" data-en="About" data-el="Σχετικά">About</a></li>
+      <li><a href="patient-reviews.html" data-en="Reviews" data-el="Κριτικές">Reviews</a></li>
+      <li><a href="#cta-contact" data-en="Contact" data-el="Επικοινωνία">Contact</a></li>
+    </ul>
+  </div>
+  <div class="nav-actions">
+    <button class="lang-toggle" id="langToggle" onclick="toggleLang()">ΕΛ</button>
+    <a href="#cta-contact" class="btn btn-primary nav-cta" data-en="Book Appointment" data-el="Κλείστε Ραντεβού">Book Appointment</a>
+    <div class="hamburger" id="hamburger"><span></span><span></span><span></span></div>
+  </div>
+</nav>
+
+<section id="svc-hero">
+  <div class="hero-bg-shapes"><div class="shape shape-1"></div><div class="shape shape-2"></div><div class="shape shape-3"></div></div>
+  <div class="hero-content">
+    <div class="breadcrumb"><a href="bright-smile-dental.html">Home</a><span>›</span><a href="bright-smile-dental.html#services">Services</a><span>›</span> Braces &amp; Aligners</div>
+    <div class="hero-badge"><span class="dot"></span> Straighten Your Smile at Any Age</div>
+    <h1 class="hero-title">Braces &amp;<br><span class="accent">Clear Aligners</span></h1>
+    <p class="hero-subtitle">Achieve the straight, confident smile you've always wanted — with traditional braces or virtually invisible clear aligners designed for your lifestyle.</p>
+    <div class="hero-cta">
+      <a href="#cta-contact" class="btn btn-primary">😁 Book Consultation</a>
+      <a href="#compare" class="btn btn-outline">Braces vs Aligners →</a>
+    </div>
+    <div class="hero-stats">
+      <div class="stat"><span class="stat-number">6–18</span><span class="stat-label">Month Treatment</span></div>
+      <div class="stat"><span class="stat-number">All</span><span class="stat-label">Ages Welcome</span></div>
+      <div class="stat"><span class="stat-number">3D</span><span class="stat-label">Digital Preview</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="overview">
+  <div class="overview-grid">
+    <div class="reveal-left">
+      <span class="section-tag">Orthodontic Treatment</span>
+      <h2 class="section-title">A Straighter Smile Changes Everything</h2>
+      <p class="section-sub">Crooked, crowded, or misaligned teeth affect more than aesthetics — they make oral hygiene harder, increase wear on enamel, and can cause jaw pain. Our orthodontic treatments correct all of this while giving you the smile you've always dreamed of.</p>
+      <div class="overview-features">
+        <div class="feature-item"><div class="feature-check">✓</div><div><h4>Free 3D Smile Preview</h4><p>See the projected final result of your treatment before committing — digitally rendered from your own scan.</p></div></div>
+        <div class="feature-item"><div class="feature-check">✓</div><div><h4>Traditional &amp; Clear Options</h4><p>Choose from metal braces, ceramic braces, or custom clear aligners — we'll help you find the best fit.</p></div></div>
+        <div class="feature-item"><div class="feature-check">✓</div><div><h4>For All Ages</h4><p>We treat children, teenagers, and adults. It's never too late to invest in a straighter, healthier smile.</p></div></div>
+        <div class="feature-item"><div class="feature-check">✓</div><div><h4>Retainers &amp; Aftercare</h4><p>Post-treatment retainers are included to maintain your results for the long term.</p></div></div>
+      </div>
+      <a href="#cta-contact" class="btn btn-dark">Start Your Smile Journey →</a>
+    </div>
+    <div class="overview-visual reveal-right">
+      <div class="visual-placeholder"><span class="big-icon">😁</span><p>Braces &amp; Clear Aligner Therapy</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="compare">
+  <div class="section-header center reveal">
+    <span class="section-tag">Which Is Right for You?</span>
+    <h2 class="section-title">Traditional Braces vs Clear Aligners</h2>
+    <p class="section-sub">Both options deliver excellent results — the best choice depends on your lifestyle, case complexity, and personal preference.</p>
+  </div>
+  <div class="compare-grid reveal">
+    <div class="compare-card">
+      <span class="compare-icon">🦷</span>
+      <h3>Traditional Braces</h3>
+      <p>Metal or ceramic brackets bonded to teeth and connected by wires, gradually guiding teeth into alignment over time.</p>
+      <ul class="compare-list">
+        <li>Best for complex cases (severe crowding, bite issues)</li>
+        <li>Always working — no compliance required</li>
+        <li>Metal (most affordable) or discreet ceramic option</li>
+        <li>Tighter control over precise tooth movements</li>
+        <li>Great for younger patients</li>
+        <li>Requires dietary modifications (avoid hard/sticky foods)</li>
+      </ul>
+    </div>
+    <div class="compare-card featured">
+      <span class="compare-icon">💎</span>
+      <h3>Clear Aligners</h3>
+      <p>A series of custom, removable trays that incrementally shift teeth — virtually invisible and highly convenient for adults.</p>
+      <ul class="compare-list">
+        <li>Nearly invisible — most people won't notice</li>
+        <li>Removable for eating, brushing, and flossing</li>
+        <li>No dietary restrictions whatsoever</li>
+        <li>Fewer office visits for adjustments</li>
+        <li>Custom 3D-printed for your exact anatomy</li>
+        <li>Requires 22 hours/day wear for best results</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section id="how-it-works">
+  <div class="section-header center reveal">
+    <span class="section-tag">The Process</span>
+    <h2 class="section-title">Your Treatment Journey</h2>
+    <p class="section-sub">From your first scan to your retainer fitting, every step is guided by our experienced orthodontic team.</p>
+  </div>
+  <div class="steps-grid">
+    <div class="step-card reveal" style="transition-delay:.05s"><span class="step-num">01</span><span class="step-icon">💬</span><h3>Consultation</h3><p>We discuss your goals, examine your teeth and bite, and take digital X-rays to understand your full orthodontic picture.</p></div>
+    <div class="step-card reveal" style="transition-delay:.1s"><span class="step-num">02</span><span class="step-icon">📸</span><h3>3D Scanning</h3><p>A digital intra-oral scan creates a precise 3D model of your teeth. For aligners, this generates your full treatment simulation.</p></div>
+    <div class="step-card reveal" style="transition-delay:.15s"><span class="step-num">03</span><span class="step-icon">📋</span><h3>Treatment Plan</h3><p>We present your personalised plan — including timeline, cost, and a digital preview of your projected final smile.</p></div>
+    <div class="step-card reveal" style="transition-delay:.2s"><span class="step-num">04</span><span class="step-icon">🔧</span><h3>Fitting</h3><p>Braces are bonded to your teeth or your first set of aligners is delivered. We make sure everything fits comfortably.</p></div>
+    <div class="step-card reveal" style="transition-delay:.25s"><span class="step-num">05</span><span class="step-icon">📅</span><h3>Regular Check-ins</h3><p>Monthly adjustments for braces, or progress checks every 6–8 weeks for aligners to ensure your teeth are tracking correctly.</p></div>
+    <div class="step-card reveal" style="transition-delay:.3s"><span class="step-num">06</span><span class="step-icon">🏆</span><h3>Retainers &amp; Result</h3><p>Once alignment is complete, custom retainers are fitted to preserve your new smile for life. You're done!</p></div>
+  </div>
+</section>
+
+<section id="benefits">
+  <div class="section-header center reveal">
+    <span class="section-tag">Why Straighten</span>
+    <h2 class="section-title">Benefits Beyond Aesthetics</h2>
+    <p class="section-sub">A straight smile isn't just more beautiful — it's functionally and health-wise superior in ways that last a lifetime.</p>
+  </div>
+  <div class="benefits-grid">
+    <div class="benefit-card reveal" style="transition-delay:.05s"><div class="benefit-icon">🪥</div><h3>Easier to Clean</h3><p>Straight teeth have fewer overlapping surfaces where plaque hides, dramatically reducing cavity and gum disease risk.</p></div>
+    <div class="benefit-card reveal" style="transition-delay:.1s"><div class="benefit-icon">😤</div><h3>Reduced Jaw Pain</h3><p>Correcting bite issues relieves TMJ strain, eliminating jaw pain, headaches, and uneven tooth wear.</p></div>
+    <div class="benefit-card reveal" style="transition-delay:.15s"><div class="benefit-icon">💬</div><h3>Clearer Speech</h3><p>Properly aligned teeth improve pronunciation and eliminate lisps caused by spacing or bite problems.</p></div>
+    <div class="benefit-card reveal" style="transition-delay:.2s"><div class="benefit-icon">🌟</div><h3>Lasting Confidence</h3><p>Patients report dramatically higher self-esteem and willingness to smile in photos and social situations after treatment.</p></div>
+    <div class="benefit-card reveal" style="transition-delay:.25s"><div class="benefit-icon">🛡️</div><h3>Enamel Protection</h3><p>Misaligned bites cause uneven force distribution, wearing down enamel unevenly. Alignment prevents this long-term damage.</p></div>
+    <div class="benefit-card reveal" style="transition-delay:.3s"><div class="benefit-icon">💰</div><h3>Long-Term Value</h3><p>A one-time investment in orthodontics reduces future dental costs by preventing the problems that misalignment causes.</p></div>
+  </div>
+</section>
+
+<section id="pricing">
+  <div class="section-header center reveal">
+    <span class="section-tag">Pricing</span>
+    <h2 class="section-title">Orthodontic Treatment Pricing</h2>
+    <p class="section-sub">Transparent, all-inclusive pricing with flexible payment plans to make your dream smile achievable.</p>
+  </div>
+  <div class="pricing-grid">
+    <div class="pricing-card reveal" style="transition-delay:.05s">
+      <div class="pricing-name">Traditional Braces</div>
+      <div class="pricing-price">$3,500 <span>full treatment</span></div>
+      <div class="pricing-desc">Complete metal or ceramic braces treatment including all adjustments and retainers.</div>
+      <ul class="pricing-features"><li>All adjustment appointments</li><li>Metal or ceramic brackets</li><li>Custom retainers at completion</li><li>Emergency wire appointments</li><li>18-month payment plan available</li></ul>
+      <a href="#cta-contact" class="btn btn-dark pricing-btn">Book Consultation</a>
+    </div>
+    <div class="pricing-card popular reveal" style="transition-delay:.1s">
+      <div class="popular-badge">⭐ Most Popular</div>
+      <div class="pricing-name">Clear Aligners</div>
+      <div class="pricing-price">$4,200 <span>full treatment</span></div>
+      <div class="pricing-desc">Full clear aligner treatment with digital preview, all trays, and retention included.</div>
+      <ul class="pricing-features"><li>3D digital smile preview</li><li>Full set of custom aligner trays</li><li>Progress monitoring appointments</li><li>Refinement trays if needed</li><li>Permanent retainer option</li><li>Whitening kit included</li></ul>
+      <a href="#cta-contact" class="btn btn-primary pricing-btn">Get Started</a>
+    </div>
+    <div class="pricing-card reveal" style="transition-delay:.15s">
+      <div class="pricing-name">Retainers Only</div>
+      <div class="pricing-price">$450 <span>per set</span></div>
+      <div class="pricing-desc">Replacement or new retainers for patients whose prior treatment is complete elsewhere.</div>
+      <ul class="pricing-features"><li>Custom digital impressions</li><li>Upper &amp; lower retainer set</li><li>Removable or bonded options</li><li>Retainer cleaning kit</li><li>Annual check-up included</li></ul>
+      <a href="#cta-contact" class="btn btn-dark pricing-btn">Order Retainers</a>
+    </div>
+  </div>
+  <p style="text-align:center;margin-top:28px;font-size:.85rem;color:var(--gray-500);">Most insurance plans cover a portion of orthodontic treatment. Interest-free payment plans from $0 down available.</p>
+</section>
+
+<section id="faq">
+  <div class="section-header center reveal">
+    <span class="section-tag">FAQ</span>
+    <h2 class="section-title">Orthodontic Questions Answered</h2>
+    <p class="section-sub">Common questions from patients considering braces or clear aligners.</p>
+  </div>
+  <div class="faq-list">
+    <div class="faq-item"><button class="faq-q"><span>How long does orthodontic treatment take?</span><div class="faq-icon">+</div></button><div class="faq-a"><p>Treatment duration depends on the complexity of your case. Minor corrections can take as little as 6 months. Average cases take 12–18 months. Severe crowding or bite issues may take up to 24 months. Clear aligners can sometimes work faster than braces for mild-to-moderate cases. Your treatment plan will include a specific estimated timeline.</p></div></div>
+    <div class="faq-item"><button class="faq-q"><span>Clear aligners or braces — which is better?</span><div class="faq-icon">+</div></button><div class="faq-a"><p>Neither is universally "better" — both deliver excellent results for the right patient. Clear aligners are ideal if aesthetics and convenience are priorities, and your case is mild to moderate. Traditional braces are often more suitable for complex cases requiring precise 3D control over tooth movement, and for younger patients who may not reliably wear removable trays.</p></div></div>
+    <div class="faq-item"><button class="faq-q"><span>Is there an age limit for braces or aligners?</span><div class="faq-icon">+</div></button><div class="faq-a"><p>There is no upper age limit for orthodontic treatment — we regularly treat patients in their 40s, 50s, and beyond. The ideal time to start braces for children is between 11–13 years, when most permanent teeth have erupted. Adults respond just as well to treatment, though it may take slightly longer as bone is denser.</p></div></div>
+    <div class="faq-item"><button class="faq-q"><span>Do braces hurt?</span><div class="faq-icon">+</div></button><div class="faq-a"><p>There is typically some soreness for 2–4 days after braces are fitted or adjusted, as teeth respond to the new pressure. This is normal and manageable with over-the-counter pain relief. Clear aligners cause a similar mild aching sensation with each new tray. Most patients adapt quickly and find discomfort significantly reduces after the first few weeks.</p></div></div>
+    <div class="faq-item"><button class="faq-q"><span>What happens after treatment — will my teeth move back?</span><div class="faq-icon">+</div></button><div class="faq-a"><p>Without a retainer, teeth will gradually shift back toward their original positions — this is natural. Wearing your retainer as prescribed (full-time initially, then just at night) prevents this entirely. Many patients choose a fixed bonded retainer for permanent, hassle-free retention.</p></div></div>
+  </div>
+</section>
+
+<section id="cta-contact">
+  <div class="hero-bg-shapes"><div class="shape shape-1"></div><div class="shape shape-2"></div></div>
+  <div class="cta-contact-grid">
+    <div class="cta-info reveal-left">
+      <span class="section-tag">Book Today</span>
+      <h2 class="section-title">Your Straighter Smile Awaits</h2>
+      <p class="section-sub">Book a free orthodontic consultation and see your projected smile result in 3D — no obligation, just possibilities.</p>
+      <div class="contact-details">
+        <div class="contact-item"><div class="contact-icon">📍</div><div><h4>Location</h4><p>123 Bright Street, Suite 400<br>New York, NY 10001</p></div></div>
+        <div class="contact-item"><div class="contact-icon">📞</div><div><h4>Phone</h4><p>(212) 555-0198</p></div></div>
+        <div class="contact-item"><div class="contact-icon">🕐</div><div><h4>Hours</h4><p>Mon–Fri: 8am–7pm · Sat: 9am–5pm</p></div></div>
+      </div>
+    </div>
+    <div class="contact-form-wrap reveal-right">
+      <div class="form-title">Free Orthodontic Consultation</div>
+      <form id="appointmentForm" novalidate>
+        <div class="form-row">
+          <div class="form-group"><label for="fname">First Name *</label><input type="text" id="fname" placeholder="Jane" required /></div>
+          <div class="form-group"><label for="lname">Last Name *</label><input type="text" id="lname" placeholder="Smith" required /></div>
+        </div>
+        <div class="form-row">
+          <div class="form-group"><label for="email">Email *</label><input type="email" id="email" placeholder="jane@example.com" required /></div>
+          <div class="form-group"><label for="phone">Phone</label><input type="tel" id="phone" placeholder="(212) 555-0100" /></div>
+        </div>
+        <div class="form-group"><label for="service">I'm interested in</label>
+          <select id="service"><option value="Braces / Aligners" selected>Braces / Aligners</option><option>Traditional Braces</option><option>Clear Aligners</option><option>Retainers</option></select>
+        </div>
+        <div class="form-group"><label for="date">Preferred Date</label><input type="date" id="date" /></div>
+        <div class="form-group"><label for="message">Notes</label><textarea id="message" placeholder="Patient age, any past orthodontic treatment, specific concerns…"></textarea></div>
+        <button type="submit" class="btn btn-primary form-submit">😁 Book Free Consultation</button>
+      </form>
+      <div class="form-success" id="formSuccess"><span class="check">🎉</span><strong>Request received!</strong><br><span style="font-size:.88rem;color:var(--gray-500);font-weight:400;">We'll confirm within 24 hours.</span></div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-grid">
+    <div class="footer-brand"><a class="nav-logo" href="bright-smile-dental.html"><div class="logo-icon">🦷</div>Bright<span>Smile</span></a><p>Dedicated to delivering exceptional dental care in a warm, welcoming environment.</p><div class="footer-social"><a class="social-btn" href="#">f</a><a class="social-btn" href="#">in</a><a class="social-btn" href="#">𝕏</a><a class="social-btn" href="#">▶</a></div></div>
+    <div class="footer-col"><h4>Services</h4><ul><li><a href="teeth-cleaning.html">Teeth Cleaning</a></li><li><a href="teeth-whitening.html">Teeth Whitening</a></li><li><a href="dental-implants.html">Dental Implants</a></li><li><a href="braces-aligners.html">Braces &amp; Aligners</a></li><li><a href="emergency-care.html">Emergency Care</a></li><li><a href="cosmetic-dentistry.html">Cosmetic Dentistry</a></li></ul></div>
+    <div class="footer-col"><h4 data-en="Clinic" data-el="Κλινική">Clinic</h4><ul><li><a href="about-us.html" data-en="About Us" data-el="Σχετικά με εμάς">About Us</a></li><li><a href="our-team.html" data-en="Our Team" data-el="Η Ομάδα μας">Our Team</a></li><li><a href="patient-reviews.html" data-en="Patient Reviews" data-el="Κριτικές Ασθενών">Patient Reviews</a></li><li><a href="insurance-payment.html" data-en="Insurance &amp; Payment" data-el="Ασφάλεια &amp; Πληρωμές">Insurance &amp; Payment</a></li><li><a href="patient-portal.html" data-en="Patient Portal" data-el="Πύλη Ασθενών">Patient Portal</a></li></ul></div>
+    <div class="footer-col"><h4>Opening Hours</h4><div class="footer-hours"><div class="hour-row"><span class="day">Mon – Wed</span><span class="time">8am – 7pm</span></div><div class="hour-row"><span class="day">Thu – Fri</span><span class="time">8am – 6pm</span></div><div class="hour-row"><span class="day">Saturday</span><span class="time">9am – 5pm</span></div><div class="hour-row"><span class="day">Sunday</span><span class="time">Closed</span></div></div></div>
+  </div>
+  <div class="footer-bottom"><span>© 2026 Bright Smile Dental. All rights reserved.</span><span><a href="#">Privacy Policy</a> &nbsp;·&nbsp; <a href="#">Terms of Service</a></span></div>
+</footer>
+<button id="scrollTop">↑</button>
+<script>
+  let lang = localStorage.getItem('bsd-lang') || 'en';
+  function toggleLang() { lang = lang === 'en' ? 'el' : 'en'; localStorage.setItem('bsd-lang', lang); applyLang(); }
+  function applyLang() {
+    document.querySelectorAll('[data-en]').forEach(el => {
+      if (el.querySelector('[data-en]')) return;
+      const val = el.getAttribute('data-' + lang) || el.getAttribute('data-en');
+      if (val && val.includes('<')) el.innerHTML = val; else el.textContent = val || '';
+    });
+    document.querySelectorAll('[data-en-ph]').forEach(el => { el.placeholder = el.getAttribute('data-' + lang + '-ph') || el.getAttribute('data-en-ph'); });
+    const btn = document.getElementById('langToggle'); if (btn) btn.textContent = lang === 'en' ? 'ΕΛ' : 'EN';
+    document.documentElement.lang = lang === 'el' ? 'el' : 'en';
+  }
+  if (lang === 'el') applyLang();
+
+  const navbar = document.getElementById('navbar');
+  window.addEventListener('scroll', () => { navbar.classList.toggle('scrolled', window.scrollY > 40); document.getElementById('scrollTop').classList.toggle('show', window.scrollY > 400); }, { passive: true });
+  const hamburger = document.getElementById('hamburger'); const navMenu = document.getElementById('navMenu');
+  hamburger.addEventListener('click', () => { hamburger.classList.toggle('open'); navMenu.classList.toggle('open'); });
+  navMenu.querySelectorAll('a').forEach(a => a.addEventListener('click', () => { hamburger.classList.remove('open'); navMenu.classList.remove('open'); }));
+  const observer = new IntersectionObserver(entries => entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); }), { threshold: 0.12 });
+  document.querySelectorAll('.reveal, .reveal-left, .reveal-right').forEach(el => observer.observe(el));
+  document.getElementById('scrollTop').addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+  document.querySelectorAll('.faq-item').forEach(item => { item.querySelector('.faq-q').addEventListener('click', () => { const isOpen = item.classList.contains('open'); document.querySelectorAll('.faq-item').forEach(i => i.classList.remove('open')); if (!isOpen) item.classList.add('open'); }); });
+  document.getElementById('appointmentForm').addEventListener('submit', function(e) { e.preventDefault(); const fname = document.getElementById('fname').value.trim(); const email = document.getElementById('email').value.trim(); if (!fname || !email) { [document.getElementById('fname'), document.getElementById('email')].forEach(el => { if (!el.value.trim()) { el.style.borderColor = '#ef4444'; el.addEventListener('input', () => el.style.borderColor = '', { once: true }); } }); return; } this.style.display = 'none'; document.getElementById('formSuccess').style.display = 'block'; });
+  document.getElementById('date').setAttribute('min', new Date().toISOString().split('T')[0]);
+</script>
+</body>
+</html>

@@ -1,0 +1,541 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>About Us — Bright Smile Dental</title>
+<style>
+:root {
+  --blue-dark: #0a2540;
+  --blue-mid: #1a6bcc;
+  --blue-light: #3b9eff;
+  --accent: #f0c040;
+  --text: #1e293b;
+  --text-muted: #64748b;
+  --bg: #f8fafc;
+  --white: #ffffff;
+  --radius: 14px;
+  --shadow: 0 4px 24px rgba(10,37,64,.10);
+  --transition: .3s ease;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'Segoe UI',system-ui,sans-serif;color:var(--text);background:var(--bg);line-height:1.6}
+a{color:inherit;text-decoration:none}
+img{max-width:100%;display:block}
+
+/* NAV */
+nav{position:fixed;top:0;left:0;right:0;z-index:1000;padding:0 5%;background:rgba(255,255,255,.85);backdrop-filter:blur(14px);border-bottom:1px solid rgba(0,0,0,.07);transition:box-shadow var(--transition)}
+nav.scrolled{box-shadow:0 2px 20px rgba(10,37,64,.10)}
+.nav-inner{max-width:1200px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;height:70px}
+.logo{font-size:1.3rem;font-weight:800;color:var(--blue-dark)}
+.logo span{color:var(--blue-mid)}
+.nav-links{display:flex;gap:28px;list-style:none}
+.nav-links a{font-size:.92rem;font-weight:500;color:var(--text);transition:color var(--transition)}
+.nav-links a:hover{color:var(--blue-mid)}
+.nav-actions{display:flex;align-items:center;gap:10px}
+.lang-toggle{padding:6px 14px;border-radius:50px;border:1.5px solid var(--blue-mid);background:transparent;color:var(--blue-mid);font-weight:700;font-size:.8rem;cursor:pointer;transition:all var(--transition);white-space:nowrap;font-family:inherit}
+.lang-toggle:hover{background:var(--blue-mid);color:#fff}
+.btn{display:inline-flex;align-items:center;gap:6px;padding:10px 22px;border-radius:50px;font-weight:700;font-size:.9rem;cursor:pointer;transition:all var(--transition);border:none}
+.btn-primary{background:linear-gradient(135deg,var(--blue-mid),var(--blue-light));color:#fff;box-shadow:0 4px 14px rgba(26,107,204,.35)}
+.btn-primary:hover{transform:translateY(-2px);box-shadow:0 8px 24px rgba(26,107,204,.45)}
+.btn-lg{padding:14px 34px;font-size:1rem}
+.hamburger{display:none;flex-direction:column;gap:5px;cursor:pointer;padding:4px}
+.hamburger span{width:24px;height:2px;background:var(--blue-dark);border-radius:2px;transition:all var(--transition)}
+@media(max-width:768px){
+  .nav-links{display:none;position:absolute;top:70px;left:0;right:0;background:#fff;flex-direction:column;padding:20px 5%;gap:16px;border-bottom:1px solid #eee;box-shadow:0 8px 20px rgba(0,0,0,.08)}
+  .nav-links.open{display:flex}
+  .hamburger{display:flex}
+  .nav-cta{display:none}
+}
+
+/* HERO */
+.hero{min-height:60vh;background:linear-gradient(135deg,var(--blue-dark) 0%,#0d3a6b 50%,#1a6bcc 100%);display:flex;align-items:center;padding:120px 5% 80px;position:relative;overflow:hidden}
+.hero::before{content:'';position:absolute;inset:0;background:url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><circle cx="20" cy="20" r="40" fill="rgba(255,255,255,.03)"/><circle cx="80" cy="70" r="60" fill="rgba(255,255,255,.02)"/></svg>') center/cover}
+.hero-content{max-width:1200px;margin:0 auto;width:100%}
+.hero-badge{display:inline-flex;align-items:center;gap:8px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.2);border-radius:50px;padding:6px 16px;font-size:.82rem;font-weight:600;color:rgba(255,255,255,.9);margin-bottom:20px}
+.hero h1{font-size:clamp(2.2rem,5vw,3.6rem);font-weight:900;color:#fff;line-height:1.15;margin-bottom:18px}
+.hero p{font-size:clamp(1rem,2vw,1.2rem);color:rgba(255,255,255,.8);max-width:560px;margin-bottom:32px}
+.hero-cta-row{display:flex;gap:14px;flex-wrap:wrap}
+.btn-outline-white{background:transparent;border:2px solid rgba(255,255,255,.6);color:#fff;padding:12px 28px;border-radius:50px;font-weight:700;font-size:.95rem;cursor:pointer;transition:all var(--transition)}
+.btn-outline-white:hover{background:rgba(255,255,255,.15)}
+
+/* STATS STRIP */
+.stats-strip{background:#fff;box-shadow:var(--shadow);padding:50px 5%}
+.stats-grid{max-width:1200px;margin:0 auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:32px;text-align:center}
+.stat-item .stat-num{font-size:2.6rem;font-weight:900;color:var(--blue-mid);line-height:1}
+.stat-item .stat-label{font-size:.9rem;color:var(--text-muted);margin-top:6px}
+
+/* SECTION */
+section{padding:90px 5%}
+.section-inner{max-width:1200px;margin:0 auto}
+.tag{display:inline-block;background:rgba(26,107,204,.1);color:var(--blue-mid);font-size:.78rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;padding:4px 14px;border-radius:50px;margin-bottom:14px}
+h2{font-size:clamp(1.8rem,4vw,2.6rem);font-weight:800;color:var(--blue-dark);line-height:1.2;margin-bottom:14px}
+.lead{font-size:1.05rem;color:var(--text-muted);max-width:640px;margin-bottom:40px}
+
+/* STORY */
+.story-grid{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center}
+.story-img{border-radius:var(--radius);overflow:hidden;position:relative}
+.story-img img{width:100%;height:420px;object-fit:cover}
+.story-img-badge{position:absolute;bottom:20px;left:20px;background:var(--blue-mid);color:#fff;border-radius:var(--radius);padding:14px 20px;font-size:.85rem;font-weight:700;line-height:1.4}
+.story-text p{color:var(--text-muted);margin-bottom:16px;line-height:1.75}
+.story-highlights{display:flex;flex-direction:column;gap:14px;margin-top:28px}
+.highlight-item{display:flex;gap:12px;align-items:flex-start}
+.highlight-icon{width:40px;height:40px;border-radius:10px;background:rgba(26,107,204,.1);display:flex;align-items:center;justify-content:center;font-size:1.2rem;flex-shrink:0}
+.highlight-item h4{font-size:.95rem;font-weight:700;color:var(--blue-dark);margin-bottom:2px}
+.highlight-item p{font-size:.87rem;color:var(--text-muted);margin:0}
+@media(max-width:768px){.story-grid{grid-template-columns:1fr}}
+
+/* MISSION VALUES */
+.mv-section{background:var(--blue-dark);color:#fff}
+.mv-section h2{color:#fff}
+.mv-section .lead{color:rgba(255,255,255,.7)}
+.values-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:24px}
+.value-card{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);border-radius:var(--radius);padding:32px;transition:all var(--transition)}
+.value-card:hover{background:rgba(255,255,255,.12);transform:translateY(-4px)}
+.value-icon{font-size:2.2rem;margin-bottom:16px}
+.value-card h3{font-size:1.15rem;font-weight:700;color:#fff;margin-bottom:10px}
+.value-card p{font-size:.9rem;color:rgba(255,255,255,.7);line-height:1.65}
+
+/* HISTORY TIMELINE */
+.timeline{position:relative;padding-left:40px}
+.timeline::before{content:'';position:absolute;left:12px;top:0;bottom:0;width:2px;background:linear-gradient(to bottom,var(--blue-mid),var(--blue-light))}
+.timeline-item{position:relative;margin-bottom:48px}
+.timeline-dot{position:absolute;left:-34px;top:4px;width:22px;height:22px;border-radius:50%;background:var(--blue-mid);border:3px solid #fff;box-shadow:0 0 0 3px var(--blue-mid)}
+.timeline-year{font-size:.8rem;font-weight:800;color:var(--blue-mid);text-transform:uppercase;letter-spacing:.06em;margin-bottom:4px}
+.timeline-item h3{font-size:1.1rem;font-weight:700;color:var(--blue-dark);margin-bottom:6px}
+.timeline-item p{font-size:.9rem;color:var(--text-muted);line-height:1.65}
+
+/* TEAM PREVIEW */
+.team-preview{background:#fff}
+.team-cta-row{display:flex;align-items:center;justify-content:space-between;margin-bottom:40px;flex-wrap:wrap;gap:16px}
+.mini-team{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:24px}
+.mini-card{border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow);transition:transform var(--transition)}
+.mini-card:hover{transform:translateY(-6px)}
+.mini-card img{width:100%;height:240px;object-fit:cover}
+.mini-card-info{padding:18px 20px}
+.mini-card-info h4{font-size:1rem;font-weight:700;color:var(--blue-dark)}
+.mini-card-info p{font-size:.85rem;color:var(--text-muted);margin-top:4px}
+
+/* AWARDS */
+.awards-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:20px}
+.award-card{background:#fff;border-radius:var(--radius);padding:28px 20px;text-align:center;box-shadow:var(--shadow);transition:transform var(--transition)}
+.award-card:hover{transform:translateY(-4px)}
+.award-icon{font-size:2.4rem;margin-bottom:12px}
+.award-card h4{font-size:.95rem;font-weight:700;color:var(--blue-dark);margin-bottom:6px}
+.award-card p{font-size:.82rem;color:var(--text-muted)}
+
+/* CTA BANNER */
+.cta-banner{background:linear-gradient(135deg,var(--blue-mid),var(--blue-light));padding:80px 5%;text-align:center;color:#fff}
+.cta-banner h2{font-size:clamp(1.8rem,4vw,2.4rem);font-weight:800;margin-bottom:14px}
+.cta-banner p{font-size:1.05rem;opacity:.9;margin-bottom:32px;max-width:520px;margin-left:auto;margin-right:auto}
+.btn-white{background:#fff;color:var(--blue-mid);padding:14px 36px;border-radius:50px;font-weight:800;font-size:1rem;cursor:pointer;transition:all var(--transition);border:none;display:inline-block}
+.btn-white:hover{transform:translateY(-2px);box-shadow:0 8px 24px rgba(0,0,0,.2)}
+
+/* FOOTER */
+footer{background:var(--blue-dark);color:rgba(255,255,255,.8);padding:60px 5% 30px}
+.footer-grid{max-width:1200px;margin:0 auto;display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:40px;margin-bottom:40px}
+.footer-brand p{font-size:.88rem;margin-top:12px;line-height:1.7;opacity:.75}
+.footer-col h4{font-size:.9rem;font-weight:700;color:#fff;margin-bottom:14px}
+.footer-col ul{list-style:none;display:flex;flex-direction:column;gap:8px}
+.footer-col ul a{font-size:.85rem;opacity:.7;transition:opacity var(--transition)}
+.footer-col ul a:hover{opacity:1}
+.footer-bottom{max-width:1200px;margin:0 auto;border-top:1px solid rgba(255,255,255,.1);padding-top:24px;display:flex;justify-content:space-between;align-items:center;font-size:.82rem;opacity:.6;flex-wrap:wrap;gap:10px}
+@media(max-width:768px){.footer-grid{grid-template-columns:1fr 1fr}}
+@media(max-width:480px){.footer-grid{grid-template-columns:1fr}}
+
+/* REVEAL ANIMATIONS */
+.reveal{opacity:0;transform:translateY(30px);transition:opacity .7s ease,transform .7s ease}
+.reveal.visible{opacity:1;transform:none}
+.reveal-left{opacity:0;transform:translateX(-40px);transition:opacity .7s ease,transform .7s ease}
+.reveal-left.visible{opacity:1;transform:none}
+.reveal-right{opacity:0;transform:translateX(40px);transition:opacity .7s ease,transform .7s ease}
+.reveal-right.visible{opacity:1;transform:none}
+.delay-1{transition-delay:.1s}.delay-2{transition-delay:.2s}.delay-3{transition-delay:.3s}.delay-4{transition-delay:.4s}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="navbar">
+  <div class="nav-inner">
+    <a href="bright-smile-dental.html" class="logo">Bright<span>Smile</span> Dental</a>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="bright-smile-dental.html" data-en="Home" data-el="Αρχική">Home</a></li>
+      <li><a href="about-us.html" data-en="About" data-el="Σχετικά">About</a></li>
+      <li><a href="our-team.html" data-en="Our Team" data-el="Ομάδα">Our Team</a></li>
+      <li><a href="patient-reviews.html" data-en="Reviews" data-el="Κριτικές">Reviews</a></li>
+      <li><a href="bright-smile-dental.html#contact" data-en="Contact" data-el="Επικοινωνία">Contact</a></li>
+    </ul>
+    <div class="nav-actions">
+      <button class="lang-toggle" id="langToggle" onclick="toggleLang()">ΕΛ</button>
+      <a href="bright-smile-dental.html#contact" class="btn btn-primary nav-cta">
+        <span data-en="Book Appointment" data-el="Κλείστε Ραντεβού">Book Appointment</span>
+      </a>
+      <div class="hamburger" id="hamburger" onclick="toggleMenu()">
+        <span></span><span></span><span></span>
+      </div>
+    </div>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-content">
+    <div class="hero-badge">🏥 <span data-en="Established 2009" data-el="Ιδρύθηκε 2009">Established 2009</span></div>
+    <h1 data-en="Our Story,<br>Your Healthy Smile" data-el="Η Ιστορία μας,<br>Το Υγιές Χαμόγελό σας">Our Story,<br>Your Healthy Smile</h1>
+    <p data-en="For over 15 years, Bright Smile Dental has been Manhattan's trusted home for comprehensive, compassionate dental care — blending clinical excellence with a warm, welcoming environment." data-el="Για περισσότερα από 15 χρόνια, η Bright Smile Dental είναι το αξιόπιστο οδοντιατρείο του Μανχάταν — συνδυάζοντας κλινική αριστεία με ζεστό περιβάλλον.">For over 15 years, Bright Smile Dental has been Manhattan's trusted home for comprehensive, compassionate dental care — blending clinical excellence with a warm, welcoming environment.</p>
+    <div class="hero-cta-row">
+      <a href="our-team.html" class="btn btn-primary btn-lg"><span data-en="Meet Our Team" data-el="Γνωρίστε την Ομάδα μας">Meet Our Team</span></a>
+      <a href="bright-smile-dental.html#contact" class="btn-outline-white"><span data-en="Book Appointment" data-el="Κλείστε Ραντεβού">Book Appointment</span></a>
+    </div>
+  </div>
+</section>
+
+<!-- STATS STRIP -->
+<div class="stats-strip">
+  <div class="stats-grid">
+    <div class="stat-item reveal">
+      <div class="stat-num" data-count="15">0</div>
+      <div class="stat-label" data-en="Years of Excellence" data-el="Χρόνια Αριστείας">Years of Excellence</div>
+    </div>
+    <div class="stat-item reveal delay-1">
+      <div class="stat-num" data-count="5000">0</div>
+      <div class="stat-label" data-en="Happy Patients" data-el="Ευχαριστημένοι Ασθενείς">Happy Patients</div>
+    </div>
+    <div class="stat-item reveal delay-2">
+      <div class="stat-num" data-count="12">0</div>
+      <div class="stat-label" data-en="Expert Dentists" data-el="Ειδικοί Οδοντίατροι">Expert Dentists</div>
+    </div>
+    <div class="stat-item reveal delay-3">
+      <div class="stat-num" data-count="49">0</div>
+      <div class="stat-label" data-en="★ Average Rating" data-el="★ Μέση Βαθμολογία">★ Average Rating</div>
+    </div>
+  </div>
+</div>
+
+<!-- OUR STORY -->
+<section>
+  <div class="section-inner">
+    <div class="story-grid">
+      <div class="story-img reveal-left">
+        <img src="https://images.unsplash.com/photo-1629909615184-74f495363b67?auto=format&fit=crop&w=700&q=80" alt="Dental clinic interior" onerror="this.parentNode.innerHTML='<div style=\'background:linear-gradient(135deg,#e0f0ff,#bdd9f7);height:420px;border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:4rem;\'>🦷</div>'">
+        <div class="story-img-badge" data-en="Founded in 2009<br>Manhattan, New York" data-el="Ιδρύθηκε το 2009<br>Μανχάταν, Νέα Υόρκη">Founded in 2009<br>Manhattan, New York</div>
+      </div>
+      <div class="reveal-right">
+        <div class="tag" data-en="Our Story" data-el="Η Ιστορία μας">Our Story</div>
+        <h2 data-en="Where Excellence Meets Compassion" data-el="Όπου η Αριστεία Συναντά την Συμπόνια">Where Excellence Meets Compassion</h2>
+        <div class="story-text">
+          <p data-en="Bright Smile Dental was founded in 2009 by Dr. Michael Chen with a simple but powerful vision: to create a dental practice where patients felt genuinely cared for — not just treated." data-el="Η Bright Smile Dental ιδρύθηκε το 2009 από τον Δρ. Michael Chen με ένα απλό αλλά δυνατό όραμα: να δημιουργήσει ένα οδοντιατρείο όπου οι ασθενείς αισθάνονταν πραγματικά φροντισμένοι.">Bright Smile Dental was founded in 2009 by Dr. Michael Chen with a simple but powerful vision: to create a dental practice where patients felt genuinely cared for — not just treated.</p>
+          <p data-en="Starting with a single operatory on 5th Avenue, we've grown into a full-service clinic with 12 specialists, state-of-the-art technology, and a reputation for transforming smiles and lives across Manhattan." data-el="Ξεκινώντας με ένα μόνο εξεταστήριο στην 5η Λεωφόρο, έχουμε εξελιχθεί σε μια πλήρη κλινική με 12 ειδικούς και τελευταία τεχνολογία.">Starting with a single operatory on 5th Avenue, we've grown into a full-service clinic with 12 specialists, state-of-the-art technology, and a reputation for transforming smiles and lives across Manhattan.</p>
+          <p data-en="Today, our award-winning team delivers everything from routine cleanings to full smile makeovers — always with the same warmth and precision that defined us from day one." data-el="Σήμερα, η βραβευμένη ομάδα μας προσφέρει τα πάντα, από καθημερινές καθαρίσεις έως πλήρεις μεταμορφώσεις χαμόγελου.">Today, our award-winning team delivers everything from routine cleanings to full smile makeovers — always with the same warmth and precision that defined us from day one.</p>
+        </div>
+        <div class="story-highlights">
+          <div class="highlight-item">
+            <div class="highlight-icon">🔬</div>
+            <div>
+              <h4 data-en="Cutting-Edge Technology" data-el="Τελευταία Τεχνολογία">Cutting-Edge Technology</h4>
+              <p data-en="Digital X-rays, 3D imaging, CEREC same-day crowns, and laser dentistry." data-el="Ψηφιακές ακτινογραφίες, 3D απεικόνιση, CEREC κορώνες ίδιας ημέρας.">Digital X-rays, 3D imaging, CEREC same-day crowns, and laser dentistry.</p>
+            </div>
+          </div>
+          <div class="highlight-item">
+            <div class="highlight-icon">❤️</div>
+            <div>
+              <h4 data-en="Patient-First Philosophy" data-el="Φιλοσοφία Ασθενή-Πρώτα">Patient-First Philosophy</h4>
+              <p data-en="Every treatment plan is personalized. We listen before we recommend." data-el="Κάθε θεραπευτικό πλάνο είναι εξατομικευμένο. Ακούμε πριν συστήσουμε.">Every treatment plan is personalized. We listen before we recommend.</p>
+            </div>
+          </div>
+          <div class="highlight-item">
+            <div class="highlight-icon">🏆</div>
+            <div>
+              <h4 data-en="Award-Winning Care" data-el="Βραβευμένη Φροντίδα">Award-Winning Care</h4>
+              <p data-en="Voted #1 Dental Practice in Manhattan three years running by NYC Patients' Choice." data-el="Ψηφίστηκε #1 Οδοντιατρείο στο Μανχάταν τρία συνεχόμενα χρόνια.">Voted #1 Dental Practice in Manhattan three years running by NYC Patients' Choice.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MISSION & VALUES -->
+<section class="mv-section">
+  <div class="section-inner">
+    <div class="tag" style="background:rgba(255,255,255,.15);color:rgba(255,255,255,.9)" data-en="Mission & Values" data-el="Αποστολή & Αξίες">Mission & Values</div>
+    <h2 data-en="What Drives Us Every Day" data-el="Τι μας Κινητοποιεί Κάθε Μέρα">What Drives Us Every Day</h2>
+    <p class="lead" data-en="Our core values aren't slogans on a wall — they guide every patient interaction, every treatment decision, every day." data-el="Οι βασικές μας αξίες δεν είναι σλόγκαν — καθοδηγούν κάθε αλληλεπίδραση με ασθενή, κάθε θεραπευτική απόφαση, κάθε μέρα.">Our core values aren't slogans on a wall — they guide every patient interaction, every treatment decision, every day.</p>
+    <div class="values-grid">
+      <div class="value-card reveal delay-1">
+        <div class="value-icon">🎯</div>
+        <h3 data-en="Clinical Excellence" data-el="Κλινική Αριστεία">Clinical Excellence</h3>
+        <p data-en="We pursue the highest standard of care through continuous education, advanced technology, and evidence-based dentistry." data-el="Επιδιώκουμε το υψηλότερο επίπεδο φροντίδας μέσω συνεχούς εκπαίδευσης, προηγμένης τεχνολογίας.">We pursue the highest standard of care through continuous education, advanced technology, and evidence-based dentistry.</p>
+      </div>
+      <div class="value-card reveal delay-2">
+        <div class="value-icon">🤝</div>
+        <h3 data-en="Genuine Compassion" data-el="Γνήσια Συμπόνια">Genuine Compassion</h3>
+        <p data-en="Dental anxiety is real. We create a calm, supportive environment where every patient feels safe, heard, and respected." data-el="Το οδοντιατρικό άγχος είναι πραγματικό. Δημιουργούμε ένα ήρεμο, υποστηρικτικό περιβάλλον.">Dental anxiety is real. We create a calm, supportive environment where every patient feels safe, heard, and respected.</p>
+      </div>
+      <div class="value-card reveal delay-3">
+        <div class="value-icon">💡</div>
+        <h3 data-en="Transparent Honesty" data-el="Διαφανής Ειλικρίνεια">Transparent Honesty</h3>
+        <p data-en="No upselling. No unnecessary procedures. Just honest recommendations and clear pricing — always." data-el="Χωρίς αναγκαστικές πωλήσεις. Μόνο ειλικρινείς συστάσεις και σαφείς τιμές — πάντα.">No upselling. No unnecessary procedures. Just honest recommendations and clear pricing — always.</p>
+      </div>
+      <div class="value-card reveal delay-1">
+        <div class="value-icon">🌍</div>
+        <h3 data-en="Community Commitment" data-el="Δέσμευση στην Κοινότητα">Community Commitment</h3>
+        <p data-en="We offer free dental days twice a year and partner with local schools for dental health education programs." data-el="Προσφέρουμε δωρεάν οδοντιατρικές ημέρες δύο φορές το χρόνο και συνεργαζόμαστε με τοπικά σχολεία.">We offer free dental days twice a year and partner with local schools for dental health education programs.</p>
+      </div>
+      <div class="value-card reveal delay-2">
+        <div class="value-icon">🔒</div>
+        <h3 data-en="Privacy & Trust" data-el="Απόρρητο & Εμπιστοσύνη">Privacy & Trust</h3>
+        <p data-en="Your health information is sacred. We maintain the strictest HIPAA compliance and data security standards." data-el="Τα στοιχεία υγείας σας είναι ιερά. Τηρούμε αυστηρά τα πρότυπα HIPAA.">Your health information is sacred. We maintain the strictest HIPAA compliance and data security standards.</p>
+      </div>
+      <div class="value-card reveal delay-3">
+        <div class="value-icon">🌱</div>
+        <h3 data-en="Sustainability" data-el="Βιωσιμότητα">Sustainability</h3>
+        <p data-en="We've reduced our clinical waste by 60% since 2020 through digital records, eco-friendly supplies, and recycling programs." data-el="Έχουμε μειώσει τα κλινικά μας απόβλητα κατά 60% από το 2020 μέσω ψηφιακών αρχείων.">We've reduced our clinical waste by 60% since 2020 through digital records, eco-friendly supplies, and recycling programs.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- HISTORY TIMELINE -->
+<section>
+  <div class="section-inner">
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:start">
+      <div class="reveal-left">
+        <div class="tag" data-en="Our History" data-el="Η Ιστορία μας">Our History</div>
+        <h2 data-en="15 Years of Growing Together" data-el="15 Χρόνια Ανάπτυξης Μαζί">15 Years of Growing Together</h2>
+        <p style="color:var(--text-muted);margin-bottom:40px" data-en="From a single-chair practice to Manhattan's premier dental destination — here's how our journey unfolded." data-el="Από μια μονοθέσια πρακτική στον κορυφαίο οδοντιατρικό προορισμό του Μανχάταν.">From a single-chair practice to Manhattan's premier dental destination — here's how our journey unfolded.</p>
+        <div class="timeline">
+          <div class="timeline-item reveal">
+            <div class="timeline-dot"></div>
+            <div class="timeline-year" data-en="2009" data-el="2009">2009</div>
+            <h3 data-en="Grand Opening" data-el="Μεγάλη Έναρξη">Grand Opening</h3>
+            <p data-en="Dr. Michael Chen opens Bright Smile Dental with 2 staff members and 1 operatory on 5th Avenue, Manhattan." data-el="Ο Δρ. Michael Chen ανοίγει την Bright Smile Dental με 2 μέλη προσωπικού και 1 εξεταστήριο.">Dr. Michael Chen opens Bright Smile Dental with 2 staff members and 1 operatory on 5th Avenue, Manhattan.</p>
+          </div>
+          <div class="timeline-item reveal">
+            <div class="timeline-dot"></div>
+            <div class="timeline-year" data-en="2012" data-el="2012">2012</div>
+            <h3 data-en="First Expansion" data-el="Πρώτη Επέκταση">First Expansion</h3>
+            <p data-en="Moved to a larger space, added 3 operatories and welcomed Dr. Sarah Williams as our first specialist." data-el="Μετακομίσαμε σε μεγαλύτερο χώρο, προσθέσαμε 3 εξεταστήρια και καλωσορίσαμε την Δρ. Sarah Williams.">Moved to a larger space, added 3 operatories and welcomed Dr. Sarah Williams as our first specialist.</p>
+          </div>
+          <div class="timeline-item reveal">
+            <div class="timeline-dot"></div>
+            <div class="timeline-year" data-en="2015" data-el="2015">2015</div>
+            <h3 data-en="Digital Revolution" data-el="Ψηφιακή Επανάσταση">Digital Revolution</h3>
+            <p data-en="Installed 3D cone beam CT, CEREC same-day crowns, and digital X-rays — becoming one of the most technologically advanced practices in NYC." data-el="Εγκατάσταση 3D cone beam CT, CEREC κορώνες ίδιας ημέρας — μία από τις πιο τεχνολογικά προηγμένες πρακτικές στη Νέα Υόρκη.">Installed 3D cone beam CT, CEREC same-day crowns, and digital X-rays — becoming one of the most technologically advanced practices in NYC.</p>
+          </div>
+          <div class="timeline-item reveal">
+            <div class="timeline-dot"></div>
+            <div class="timeline-year" data-en="2018" data-el="2018">2018</div>
+            <h3 data-en="Award Recognition" data-el="Βραβευμένη Αναγνώριση">Award Recognition</h3>
+            <p data-en="First #1 ranking in NYC Patients' Choice Awards. Also launched our free community dental day program." data-el="Πρώτη #1 κατάταξη στα NYC Patients' Choice Awards. Επίσης εγκαινιάσαμε το πρόγραμμα δωρεάν οδοντιατρικής.">First #1 ranking in NYC Patients' Choice Awards. Also launched our free community dental day program.</p>
+          </div>
+          <div class="timeline-item reveal">
+            <div class="timeline-dot"></div>
+            <div class="timeline-year" data-en="2022" data-el="2022">2022</div>
+            <h3 data-en="Full-Floor Clinic" data-el="Κλινική Πλήρους Ορόφου">Full-Floor Clinic</h3>
+            <p data-en="Expanded to 8 operatories, added implantology suite, and launched the Patient Portal for 24/7 digital access." data-el="Επεκτεινόμαστε σε 8 εξεταστήρια, προσθέσαμε σουίτα εμφυτευματολογίας και εγκαινιάσαμε την Πύλη Ασθενών.">Expanded to 8 operatories, added implantology suite, and launched the Patient Portal for 24/7 digital access.</p>
+          </div>
+          <div class="timeline-item reveal">
+            <div class="timeline-dot"></div>
+            <div class="timeline-year" data-en="Today" data-el="Σήμερα">Today</div>
+            <h3 data-en="Manhattan's Premier Dental Home" data-el="Κορυφαίος Οδοντιατρικός Προορισμός">Manhattan's Premier Dental Home</h3>
+            <p data-en="12 specialists, 5,000+ patients, and a commitment to excellence that grows stronger every year." data-el="12 ειδικοί, 5.000+ ασθενείς και δέσμευση για αριστεία που ενδυναμώνεται κάθε χρόνο.">12 specialists, 5,000+ patients, and a commitment to excellence that grows stronger every year.</p>
+          </div>
+        </div>
+      </div>
+      <div class="reveal-right" style="padding-top:80px">
+        <img src="https://images.unsplash.com/photo-1588776814546-1ffbb172d4a3?auto=format&fit=crop&w=700&q=80" alt="Dental team" style="border-radius:var(--radius);width:100%;height:500px;object-fit:cover;box-shadow:var(--shadow)" onerror="this.style.display='none'">
+        <div style="margin-top:28px">
+          <div class="awards-grid">
+            <div class="award-card">
+              <div class="award-icon">🏆</div>
+              <h4 data-en="#1 NYC Dental" data-el="#1 Οδοντιατρείο ΝΥ">#1 NYC Dental</h4>
+              <p data-en="Patients' Choice 2018–2024" data-el="Επιλογή Ασθενών 2018–2024">Patients' Choice 2018–2024</p>
+            </div>
+            <div class="award-card">
+              <div class="award-icon">⭐</div>
+              <h4 data-en="4.9★ Rating" data-el="Βαθμολογία 4.9★">4.9★ Rating</h4>
+              <p data-en="1,200+ Google Reviews" data-el="1.200+ Κριτικές Google">1,200+ Google Reviews</p>
+            </div>
+            <div class="award-card">
+              <div class="award-icon">🎓</div>
+              <h4 data-en="ADA Certified" data-el="Πιστοποιημένο ADA">ADA Certified</h4>
+              <p data-en="All specialists board-certified" data-el="Όλοι οι ειδικοί πιστοποιημένοι">All specialists board-certified</p>
+            </div>
+            <div class="award-card">
+              <div class="award-icon">🌿</div>
+              <h4 data-en="Eco Award" data-el="Βραβείο Eco">Eco Award</h4>
+              <p data-en="Green Practice Certified 2023" data-el="Πράσινη Πρακτική 2023">Green Practice Certified 2023</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TEAM PREVIEW -->
+<section class="team-preview">
+  <div class="section-inner">
+    <div class="team-cta-row">
+      <div>
+        <div class="tag" data-en="Our People" data-el="Οι Άνθρωποί μας">Our People</div>
+        <h2 data-en="The Faces Behind Your Smile" data-el="Τα Πρόσωπα πίσω από το Χαμόγελό σας">The Faces Behind Your Smile</h2>
+      </div>
+      <a href="our-team.html" class="btn btn-primary"><span data-en="Meet the Full Team" data-el="Γνωρίστε την Πλήρη Ομάδα">Meet the Full Team</span></a>
+    </div>
+    <div class="mini-team">
+      <div class="mini-card reveal delay-1">
+        <img src="https://images.unsplash.com/photo-1537368910025-700350fe46c7?auto=format&fit=crop&w=400&q=80" alt="Dr. Michael Chen" onerror="this.style.background='#e0f0ff';this.style.height='240px'">
+        <div class="mini-card-info">
+          <h4 data-en="Dr. Michael Chen" data-el="Δρ. Michael Chen">Dr. Michael Chen</h4>
+          <p data-en="Founder & Lead Dentist" data-el="Ιδρυτής & Επικεφαλής Οδοντίατρος">Founder & Lead Dentist</p>
+        </div>
+      </div>
+      <div class="mini-card reveal delay-2">
+        <img src="https://images.unsplash.com/photo-1612349317150-e413f6a5b16d?auto=format&fit=crop&w=400&q=80" alt="Dr. Sarah Williams" onerror="this.style.background='#e0f0ff';this.style.height='240px'">
+        <div class="mini-card-info">
+          <h4 data-en="Dr. Sarah Williams" data-el="Δρ. Sarah Williams">Dr. Sarah Williams</h4>
+          <p data-en="Cosmetic Dentistry Specialist" data-el="Ειδικός Αισθητικής Οδοντιατρικής">Cosmetic Dentistry Specialist</p>
+        </div>
+      </div>
+      <div class="mini-card reveal delay-3">
+        <img src="https://images.unsplash.com/photo-1622253692010-333f2da6031d?auto=format&fit=crop&w=400&q=80" alt="Dr. James Rodriguez" onerror="this.style.background='#e0f0ff';this.style.height='240px'">
+        <div class="mini-card-info">
+          <h4 data-en="Dr. James Rodriguez" data-el="Δρ. James Rodriguez">Dr. James Rodriguez</h4>
+          <p data-en="Orthodontics & Aligners" data-el="Ορθοδοντική & Aligners">Orthodontics & Aligners</p>
+        </div>
+      </div>
+      <div class="mini-card reveal delay-4">
+        <img src="https://images.unsplash.com/photo-1594824476967-48c8b964273f?auto=format&fit=crop&w=400&q=80" alt="Dr. Emily Park" onerror="this.style.background='#e0f0ff';this.style.height='240px'">
+        <div class="mini-card-info">
+          <h4 data-en="Dr. Emily Park" data-el="Δρ. Emily Park">Dr. Emily Park</h4>
+          <p data-en="Implantology Specialist" data-el="Ειδικός Εμφυτευματολογίας">Implantology Specialist</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA BANNER -->
+<div class="cta-banner">
+  <h2 data-en="Ready to Join the Bright Smile Family?" data-el="Έτοιμοι να Γίνετε Μέλος της Οικογένειας Bright Smile;">Ready to Join the Bright Smile Family?</h2>
+  <p data-en="Book your first visit today and experience dentistry that truly cares about you." data-el="Κλείστε την πρώτη σας επίσκεψη σήμερα και ζήστε μια οδοντιατρική εμπειρία που σας νοιάζεται πραγματικά.">Book your first visit today and experience dentistry that truly cares about you.</p>
+  <a href="bright-smile-dental.html#contact" class="btn-white" data-en="Book Your Appointment" data-el="Κλείστε το Ραντεβού σας">Book Your Appointment</a>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <div class="logo" style="color:#fff">Bright<span style="color:var(--blue-light)">Smile</span> Dental</div>
+      <p data-en="Manhattan's premier dental practice since 2009. Excellence, compassion, and beautiful smiles." data-el="Το κορυφαίο οδοντιατρείο του Μανχάταν από το 2009. Αριστεία, συμπόνια και όμορφα χαμόγελα.">Manhattan's premier dental practice since 2009. Excellence, compassion, and beautiful smiles.</p>
+    </div>
+    <div class="footer-col">
+      <h4 data-en="Services" data-el="Υπηρεσίες">Services</h4>
+      <ul>
+        <li><a href="teeth-cleaning.html" data-en="Teeth Cleaning" data-el="Καθαρισμός Δοντιών">Teeth Cleaning</a></li>
+        <li><a href="teeth-whitening.html" data-en="Teeth Whitening" data-el="Λεύκανση Δοντιών">Teeth Whitening</a></li>
+        <li><a href="dental-implants.html" data-en="Dental Implants" data-el="Οδοντικά Εμφυτεύματα">Dental Implants</a></li>
+        <li><a href="braces-aligners.html" data-en="Braces & Aligners" data-el="Σιδεράκια & Aligners">Braces & Aligners</a></li>
+        <li><a href="emergency-care.html" data-en="Emergency Care" data-el="Επείγουσα Φροντίδα">Emergency Care</a></li>
+        <li><a href="cosmetic-dentistry.html" data-en="Cosmetic Dentistry" data-el="Αισθητική Οδοντιατρική">Cosmetic Dentistry</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4 data-en="Clinic" data-el="Κλινική">Clinic</h4>
+      <ul>
+        <li><a href="about-us.html" data-en="About Us" data-el="Σχετικά με εμάς">About Us</a></li>
+        <li><a href="our-team.html" data-en="Our Team" data-el="Η Ομάδα μας">Our Team</a></li>
+        <li><a href="patient-reviews.html" data-en="Patient Reviews" data-el="Κριτικές Ασθενών">Patient Reviews</a></li>
+        <li><a href="insurance-payment.html" data-en="Insurance &amp; Payment" data-el="Ασφάλεια &amp; Πληρωμές">Insurance &amp; Payment</a></li>
+        <li><a href="patient-portal.html" data-en="Patient Portal" data-el="Πύλη Ασθενών">Patient Portal</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4 data-en="Contact" data-el="Επικοινωνία">Contact</h4>
+      <ul>
+        <li><a href="tel:2125550198">📞 (212) 555-0198</a></li>
+        <li><a href="mailto:hello@brightsmilenyc.com">✉️ hello@brightsmilenyc.com</a></li>
+        <li><a href="#">📍 123 5th Ave, New York, NY</a></li>
+        <li><a href="#" data-en="Mon–Fri 8am–7pm" data-el="Δευ–Παρ 8πμ–7μμ">Mon–Fri 8am–7pm</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span data-en="© 2024 Bright Smile Dental. All rights reserved." data-el="© 2024 Bright Smile Dental. Όλα τα δικαιώματα διατηρούνται.">© 2024 Bright Smile Dental. All rights reserved.</span>
+    <span data-en="Privacy Policy · Terms of Service" data-el="Πολιτική Απορρήτου · Όροι Χρήσης">Privacy Policy · Terms of Service</span>
+  </div>
+</footer>
+
+<script>
+// Language toggle
+let lang = localStorage.getItem('bsd-lang') || 'en';
+function toggleLang() {
+  lang = lang === 'en' ? 'el' : 'en';
+  localStorage.setItem('bsd-lang', lang);
+  applyLang();
+}
+function applyLang() {
+  document.querySelectorAll('[data-en]').forEach(el => {
+    if (!el.querySelector('[data-en]')) {
+      const val = el.getAttribute('data-' + lang) || el.getAttribute('data-en');
+      if (el.tagName === 'H1') el.innerHTML = val;
+      else el.textContent = val;
+    }
+  });
+  document.querySelectorAll('[data-en-ph]').forEach(el => {
+    el.placeholder = el.getAttribute('data-' + lang + '-ph') || el.getAttribute('data-en-ph');
+  });
+  const btn = document.getElementById('langToggle');
+  if (btn) btn.textContent = lang === 'en' ? 'ΕΛ' : 'EN';
+  document.documentElement.lang = lang === 'el' ? 'el' : 'en';
+}
+if (lang === 'el') applyLang();
+
+// Nav scroll
+window.addEventListener('scroll', () => {
+  document.getElementById('navbar').classList.toggle('scrolled', window.scrollY > 20);
+});
+
+// Hamburger
+function toggleMenu() {
+  document.getElementById('navLinks').classList.toggle('open');
+}
+
+// Reveal on scroll
+const observer = new IntersectionObserver(entries => {
+  entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+}, { threshold: 0.1 });
+document.querySelectorAll('.reveal, .reveal-left, .reveal-right').forEach(el => observer.observe(el));
+
+// Counting stats
+function countUp(el, target, suffix) {
+  let current = 0;
+  const isDecimal = target < 100;
+  const increment = isDecimal ? 0.1 : Math.ceil(target / 60);
+  const timer = setInterval(() => {
+    current += increment;
+    if (current >= target) { current = target; clearInterval(timer); }
+    el.textContent = isDecimal ? current.toFixed(1) + (suffix || '') : Math.floor(current).toLocaleString() + (suffix || '');
+  }, 30);
+}
+const statsObserver = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      const el = e.target;
+      const count = parseInt(el.getAttribute('data-count'));
+      const suffix = count === 49 ? '' : (count >= 1000 ? '+' : (count === 15 ? '+' : '+'));
+      if (count === 49) countUp(el, 4.9, '★');
+      else countUp(el, count, suffix);
+      statsObserver.unobserve(el);
+    }
+  });
+}, { threshold: 0.5 });
+document.querySelectorAll('[data-count]').forEach(el => statsObserver.observe(el));
+</script>
+</body>
+</html>

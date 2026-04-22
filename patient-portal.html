@@ -1,0 +1,497 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Patient Portal — Bright Smile Dental</title>
+<style>
+:root {
+  --blue-dark: #0a2540;
+  --blue-mid: #1a6bcc;
+  --blue-light: #3b9eff;
+  --accent: #f0c040;
+  --text: #1e293b;
+  --text-muted: #64748b;
+  --bg: #f8fafc;
+  --white: #ffffff;
+  --radius: 14px;
+  --shadow: 0 4px 24px rgba(10,37,64,.10);
+  --transition: .3s ease;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;font-family:'Segoe UI',system-ui,sans-serif;color:var(--text);line-height:1.6}
+a{color:inherit;text-decoration:none}
+
+/* SPLIT LAYOUT */
+.portal-wrap{min-height:100vh;display:grid;grid-template-columns:1fr 1fr}
+@media(max-width:900px){.portal-wrap{grid-template-columns:1fr}}
+
+/* LEFT PANEL */
+.portal-left{background:linear-gradient(160deg,var(--blue-dark) 0%,#0d3a6b 40%,var(--blue-mid) 100%);padding:60px 56px;display:flex;flex-direction:column;justify-content:space-between;position:relative;overflow:hidden}
+.portal-left::before{content:'';position:absolute;top:-120px;right:-80px;width:400px;height:400px;border-radius:50%;background:rgba(255,255,255,.04)}
+.portal-left::after{content:'';position:absolute;bottom:-100px;left:-60px;width:300px;height:300px;border-radius:50%;background:rgba(255,255,255,.03)}
+.portal-logo{position:relative;z-index:1}
+.portal-logo .logo-text{font-size:1.6rem;font-weight:900;color:#fff;margin-bottom:6px}
+.portal-logo .logo-text span{color:var(--blue-light)}
+.portal-logo .logo-sub{font-size:.82rem;color:rgba(255,255,255,.6);font-weight:500}
+.portal-hero{position:relative;z-index:1;margin-top:60px}
+.portal-hero h2{font-size:2.4rem;font-weight:900;color:#fff;line-height:1.2;margin-bottom:16px}
+.portal-hero p{font-size:1rem;color:rgba(255,255,255,.75);line-height:1.7;margin-bottom:36px;max-width:380px}
+.portal-features{display:flex;flex-direction:column;gap:18px}
+.portal-feature{display:flex;align-items:flex-start;gap:14px}
+.feature-icon{width:42px;height:42px;border-radius:10px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.15);display:flex;align-items:center;justify-content:center;font-size:1.2rem;flex-shrink:0}
+.feature-text h4{font-size:.9rem;font-weight:700;color:#fff;margin-bottom:2px}
+.feature-text p{font-size:.82rem;color:rgba(255,255,255,.6);line-height:1.5}
+.portal-testimonial{position:relative;z-index:1;margin-top:50px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);border-radius:var(--radius);padding:24px}
+.testimonial-text{font-size:.88rem;color:rgba(255,255,255,.8);line-height:1.65;margin-bottom:14px;font-style:italic}
+.testimonial-author{display:flex;align-items:center;gap:10px}
+.testimonial-avatar{width:36px;height:36px;border-radius:50%;background:linear-gradient(135deg,var(--blue-light),#a78bfa);display:flex;align-items:center;justify-content:center;font-size:.8rem;font-weight:700;color:#fff}
+.testimonial-name{font-size:.82rem;font-weight:600;color:#fff}
+.testimonial-stars{color:var(--accent);font-size:.8rem;margin-top:1px}
+@media(max-width:900px){.portal-left{padding:40px 32px;display:none}}
+
+/* RIGHT PANEL */
+.portal-right{background:var(--bg);display:flex;flex-direction:column;justify-content:center;align-items:center;padding:60px 40px;position:relative}
+.portal-right-nav{position:absolute;top:24px;right:24px;display:flex;align-items:center;gap:10px}
+.lang-toggle{padding:6px 14px;border-radius:50px;border:1.5px solid var(--blue-mid);background:transparent;color:var(--blue-mid);font-weight:700;font-size:.8rem;cursor:pointer;transition:all var(--transition);font-family:inherit}
+.lang-toggle:hover{background:var(--blue-mid);color:#fff}
+.back-link{font-size:.82rem;color:var(--text-muted);display:flex;align-items:center;gap:6px;transition:color var(--transition)}
+.back-link:hover{color:var(--blue-mid)}
+
+.form-container{width:100%;max-width:420px}
+.form-header{margin-bottom:36px}
+.form-header .mobile-logo{display:none;font-size:1.3rem;font-weight:900;color:var(--blue-dark);margin-bottom:20px}
+.form-header .mobile-logo span{color:var(--blue-mid)}
+@media(max-width:900px){.form-header .mobile-logo{display:block}}
+.form-header h2{font-size:1.9rem;font-weight:900;color:var(--blue-dark);margin-bottom:8px}
+.form-header p{font-size:.9rem;color:var(--text-muted)}
+
+/* TABS */
+.auth-tabs{display:flex;background:#fff;border-radius:50px;padding:4px;margin-bottom:28px;box-shadow:0 2px 10px rgba(0,0,0,.06)}
+.auth-tab{flex:1;text-align:center;padding:10px;border-radius:50px;font-size:.88rem;font-weight:700;cursor:pointer;color:var(--text-muted);transition:all var(--transition);border:none;background:transparent;font-family:inherit}
+.auth-tab.active{background:var(--blue-mid);color:#fff;box-shadow:0 3px 10px rgba(26,107,204,.3)}
+
+/* FORM PANELS */
+.auth-panel{display:none}
+.auth-panel.active{display:block}
+
+.form-group{margin-bottom:18px}
+.form-group label{display:block;font-size:.82rem;font-weight:600;color:var(--blue-dark);margin-bottom:7px}
+.input-wrap{position:relative}
+.input-wrap input{width:100%;padding:13px 16px 13px 44px;border-radius:10px;border:1.5px solid #e2e8f0;background:#fff;font-family:inherit;font-size:.92rem;color:var(--text);transition:border-color var(--transition)}
+.input-wrap input:focus{outline:none;border-color:var(--blue-mid);box-shadow:0 0 0 3px rgba(26,107,204,.1)}
+.input-icon{position:absolute;left:14px;top:50%;transform:translateY(-50%);font-size:1rem;color:var(--text-muted);pointer-events:none}
+.input-wrap .toggle-pw{position:absolute;right:14px;top:50%;transform:translateY(-50%);background:none;border:none;cursor:pointer;color:var(--text-muted);font-size:.8rem;font-family:inherit;padding:2px 6px;border-radius:4px;transition:color var(--transition)}
+.input-wrap .toggle-pw:hover{color:var(--blue-mid)}
+
+.form-row-spread{display:flex;justify-content:space-between;align-items:center;margin-bottom:22px}
+.remember-label{display:flex;align-items:center;gap:8px;font-size:.82rem;color:var(--text-muted);cursor:pointer}
+.remember-label input{accent-color:var(--blue-mid)}
+.forgot-link{font-size:.82rem;color:var(--blue-mid);font-weight:600;transition:opacity var(--transition)}
+.forgot-link:hover{opacity:.75}
+
+.btn-login{width:100%;padding:15px;border-radius:50px;background:linear-gradient(135deg,var(--blue-mid),var(--blue-light));color:#fff;font-weight:800;font-size:1rem;border:none;cursor:pointer;transition:all var(--transition);margin-bottom:16px;font-family:inherit}
+.btn-login:hover{transform:translateY(-2px);box-shadow:0 8px 24px rgba(26,107,204,.45)}
+.btn-login:active{transform:none}
+
+.divider{display:flex;align-items:center;gap:12px;margin-bottom:16px}
+.divider-line{flex:1;height:1px;background:#e2e8f0}
+.divider-text{font-size:.78rem;color:var(--text-muted);white-space:nowrap}
+
+.social-btns{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:22px}
+.social-btn{padding:11px;border-radius:10px;border:1.5px solid #e2e8f0;background:#fff;font-size:.82rem;font-weight:600;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px;color:var(--text);transition:all var(--transition);font-family:inherit}
+.social-btn:hover{border-color:var(--blue-mid);color:var(--blue-mid)}
+
+.form-footer-note{font-size:.78rem;color:var(--text-muted);text-align:center;line-height:1.5}
+.form-footer-note a{color:var(--blue-mid);font-weight:600}
+
+/* REGISTER EXTRAS */
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.password-strength{margin-top:6px}
+.strength-bar{height:4px;border-radius:2px;background:#e2e8f0;overflow:hidden;margin-bottom:4px}
+.strength-fill{height:100%;border-radius:2px;transition:width .4s ease,background .4s ease}
+.strength-label{font-size:.73rem;color:var(--text-muted)}
+
+/* SUCCESS STATE */
+.success-state{display:none;text-align:center;padding:20px 0}
+.success-icon{font-size:4rem;margin-bottom:16px}
+.success-state h3{font-size:1.4rem;font-weight:800;color:var(--blue-dark);margin-bottom:10px}
+.success-state p{font-size:.9rem;color:var(--text-muted);margin-bottom:24px}
+.success-state .btn-login{max-width:240px;margin:0 auto}
+
+/* PORTAL NAV FOOTER */
+.portal-footer-nav{position:absolute;bottom:24px;font-size:.78rem;color:var(--text-muted);text-align:center}
+.portal-footer-nav a{color:var(--blue-mid);font-weight:500;margin:0 6px}
+</style>
+</head>
+<body>
+
+<div class="portal-wrap">
+  <!-- LEFT PANEL -->
+  <div class="portal-left">
+    <div class="portal-logo">
+      <div class="logo-text">Bright<span>Smile</span> Dental</div>
+      <div class="logo-sub" data-en="Patient Portal" data-el="Πύλη Ασθενών">Patient Portal</div>
+    </div>
+    <div class="portal-hero">
+      <h2 data-en="Your Dental Health,<br>Anytime, Anywhere" data-el="Η Οδοντική σας Υγεία,<br>Οποτεδήποτε, Οπουδήποτε">Your Dental Health,<br>Anytime, Anywhere</h2>
+      <p data-en="Access your records, appointments, treatment plans, and billing — all in one secure place." data-el="Πρόσβαση στα αρχεία σας, τα ραντεβού, τα θεραπευτικά πλάνα και τις χρεώσεις — όλα σε ένα ασφαλές μέρος.">Access your records, appointments, treatment plans, and billing — all in one secure place.</p>
+      <div class="portal-features">
+        <div class="portal-feature">
+          <div class="feature-icon">📅</div>
+          <div class="feature-text">
+            <h4 data-en="Online Scheduling" data-el="Διαδικτυακός Προγραμματισμός">Online Scheduling</h4>
+            <p data-en="Book, reschedule, or cancel appointments 24/7." data-el="Κλείστε, αναπρογραμματίστε ή ακυρώστε ραντεβού 24/7.">Book, reschedule, or cancel appointments 24/7.</p>
+          </div>
+        </div>
+        <div class="portal-feature">
+          <div class="feature-icon">📋</div>
+          <div class="feature-text">
+            <h4 data-en="Treatment History" data-el="Ιστορικό Θεραπείας">Treatment History</h4>
+            <p data-en="View your complete dental records and X-rays." data-el="Δείτε πλήρη οδοντιατρικά αρχεία και ακτινογραφίες σας.">View your complete dental records and X-rays.</p>
+          </div>
+        </div>
+        <div class="portal-feature">
+          <div class="feature-icon">💳</div>
+          <div class="feature-text">
+            <h4 data-en="Billing & Payments" data-el="Χρεώσεις & Πληρωμές">Billing & Payments</h4>
+            <p data-en="Pay invoices and view insurance claims securely." data-el="Πληρώστε τιμολόγια και δείτε ασφαλιστικές αξιώσεις.">Pay invoices and view insurance claims securely.</p>
+          </div>
+        </div>
+        <div class="portal-feature">
+          <div class="feature-icon">💬</div>
+          <div class="feature-text">
+            <h4 data-en="Message Your Dentist" data-el="Μήνυμα στον Οδοντίατρό σας">Message Your Dentist</h4>
+            <p data-en="Secure messaging with your care team, anytime." data-el="Ασφαλής αλληλογραφία με την ομάδα φροντίδας σας.">Secure messaging with your care team, anytime.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="portal-testimonial">
+      <p class="testimonial-text" data-en='"The patient portal has made managing my family\'s dental care so much easier. Booking appointments at midnight in my pajamas — yes please!"' data-el='"Η πύλη ασθενών έχει κάνει τη διαχείριση της οδοντιατρικής φροντίδας της οικογένειάς μου πολύ πιο εύκολη. Κλείνω ραντεβού στα μεσάνυχτα!"'>"The patient portal has made managing my family's dental care so much easier. Booking appointments at midnight in my pajamas — yes please!"</p>
+      <div class="testimonial-author">
+        <div class="testimonial-avatar">SR</div>
+        <div>
+          <div class="testimonial-name" data-en="Sandra R. — Patient since 2018" data-el="Sandra R. — Ασθενής από το 2018">Sandra R. — Patient since 2018</div>
+          <div class="testimonial-stars">★★★★★</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- RIGHT PANEL -->
+  <div class="portal-right">
+    <div class="portal-right-nav">
+      <a href="bright-smile-dental.html" class="back-link">← <span data-en="Back to website" data-el="Πίσω στο site">Back to website</span></a>
+      <button class="lang-toggle" id="langToggle" onclick="toggleLang()">ΕΛ</button>
+    </div>
+
+    <div class="form-container">
+      <div class="form-header">
+        <div class="mobile-logo">Bright<span>Smile</span> Dental</div>
+        <h2 id="formTitle" data-en="Welcome back" data-el="Καλώς ήρθατε">Welcome back</h2>
+        <p id="formSubtitle" data-en="Sign in to access your patient portal" data-el="Συνδεθείτε για πρόσβαση στην πύλη ασθενών">Sign in to access your patient portal</p>
+      </div>
+
+      <!-- TABS -->
+      <div class="auth-tabs">
+        <button class="auth-tab active" id="loginTab" onclick="switchTab('login')" data-en="Sign In" data-el="Σύνδεση">Sign In</button>
+        <button class="auth-tab" id="registerTab" onclick="switchTab('register')" data-en="Register" data-el="Εγγραφή">Register</button>
+      </div>
+
+      <!-- LOGIN PANEL -->
+      <div class="auth-panel active" id="loginPanel">
+        <form id="loginForm" onsubmit="handleLogin(event)">
+          <div class="form-group">
+            <label data-en="Email Address" data-el="Διεύθυνση Email">Email Address</label>
+            <div class="input-wrap">
+              <span class="input-icon">✉️</span>
+              <input type="email" id="loginEmail" required data-en-ph="you@example.com" data-el-ph="you@example.com" placeholder="you@example.com">
+            </div>
+          </div>
+          <div class="form-group">
+            <label data-en="Password" data-el="Κωδικός">Password</label>
+            <div class="input-wrap">
+              <span class="input-icon">🔒</span>
+              <input type="password" id="loginPw" required data-en-ph="Enter your password" data-el-ph="Εισάγετε τον κωδικό σας" placeholder="Enter your password">
+              <button type="button" class="toggle-pw" onclick="togglePw('loginPw', this)" data-en="Show" data-el="Εμφάνιση">Show</button>
+            </div>
+          </div>
+          <div class="form-row-spread">
+            <label class="remember-label">
+              <input type="checkbox">
+              <span data-en="Remember me" data-el="Να με θυμάσαι">Remember me</span>
+            </label>
+            <a href="#" class="forgot-link" onclick="showForgot(event)" data-en="Forgot password?" data-el="Ξεχάσατε κωδικό;">Forgot password?</a>
+          </div>
+          <button type="submit" class="btn-login" data-en="Sign In to Portal" data-el="Σύνδεση στην Πύλη">Sign In to Portal</button>
+          <div class="divider"><div class="divider-line"></div><div class="divider-text" data-en="or continue with" data-el="ή συνέχεια με">or continue with</div><div class="divider-line"></div></div>
+          <div class="social-btns">
+            <button type="button" class="social-btn" onclick="socialLogin('Google')">🌐 Google</button>
+            <button type="button" class="social-btn" onclick="socialLogin('Apple')">🍎 Apple</button>
+          </div>
+          <p class="form-footer-note">
+            <span data-en="Don't have an account?" data-el="Δεν έχετε λογαριασμό;">Don't have an account?</span>
+            <a href="#" onclick="switchTab('register');return false" data-en="Register here" data-el="Εγγραφείτε εδώ">Register here</a>
+          </p>
+        </form>
+        <!-- Success state for login -->
+        <div class="success-state" id="loginSuccess">
+          <div class="success-icon">🎉</div>
+          <h3 data-en="Signed In!" data-el="Συνδεθήκατε!">Signed In!</h3>
+          <p data-en="Redirecting you to your dashboard..." data-el="Ανακατεύθυνση στον πίνακα ελέγχου σας...">Redirecting you to your dashboard...</p>
+        </div>
+      </div>
+
+      <!-- REGISTER PANEL -->
+      <div class="auth-panel" id="registerPanel">
+        <form id="registerForm" onsubmit="handleRegister(event)">
+          <div class="form-row">
+            <div class="form-group">
+              <label data-en="First Name" data-el="Όνομα">First Name</label>
+              <div class="input-wrap">
+                <span class="input-icon">👤</span>
+                <input type="text" required data-en-ph="Jane" data-el-ph="Ιωάννα" placeholder="Jane">
+              </div>
+            </div>
+            <div class="form-group">
+              <label data-en="Last Name" data-el="Επώνυμο">Last Name</label>
+              <div class="input-wrap">
+                <span class="input-icon">👤</span>
+                <input type="text" required data-en-ph="Doe" data-el-ph="Παπαδοπούλου" placeholder="Doe">
+              </div>
+            </div>
+          </div>
+          <div class="form-group">
+            <label data-en="Email Address" data-el="Διεύθυνση Email">Email Address</label>
+            <div class="input-wrap">
+              <span class="input-icon">✉️</span>
+              <input type="email" required data-en-ph="you@example.com" data-el-ph="you@example.com" placeholder="you@example.com">
+            </div>
+          </div>
+          <div class="form-group">
+            <label data-en="Phone Number" data-el="Αριθμός Τηλεφώνου">Phone Number</label>
+            <div class="input-wrap">
+              <span class="input-icon">📞</span>
+              <input type="tel" required data-en-ph="(212) 555-0000" data-el-ph="(212) 555-0000" placeholder="(212) 555-0000">
+            </div>
+          </div>
+          <div class="form-group">
+            <label data-en="Date of Birth" data-el="Ημερομηνία Γέννησης">Date of Birth</label>
+            <div class="input-wrap">
+              <span class="input-icon">🎂</span>
+              <input type="date" required>
+            </div>
+          </div>
+          <div class="form-group">
+            <label data-en="Create Password" data-el="Δημιουργία Κωδικού">Create Password</label>
+            <div class="input-wrap">
+              <span class="input-icon">🔒</span>
+              <input type="password" id="regPw" required data-en-ph="Min. 8 characters" data-el-ph="Ελάχ. 8 χαρακτήρες" placeholder="Min. 8 characters" oninput="checkStrength(this.value)">
+              <button type="button" class="toggle-pw" onclick="togglePw('regPw', this)" data-en="Show" data-el="Εμφάνιση">Show</button>
+            </div>
+            <div class="password-strength">
+              <div class="strength-bar"><div class="strength-fill" id="strengthFill" style="width:0%"></div></div>
+              <div class="strength-label" id="strengthLabel" data-en="Password strength" data-el="Ισχύς κωδικού">Password strength</div>
+            </div>
+          </div>
+          <div class="form-group" style="margin-bottom:22px">
+            <label class="remember-label" style="align-items:flex-start">
+              <input type="checkbox" required style="margin-top:2px">
+              <span style="font-size:.82rem;color:var(--text-muted)">
+                <span data-en="I agree to the" data-el="Συμφωνώ με τους">I agree to the</span>
+                <a href="#" style="color:var(--blue-mid);font-weight:600" data-en="Terms of Service" data-el="Όρους Χρήσης">Terms of Service</a>
+                <span data-en="and" data-el="και">and</span>
+                <a href="#" style="color:var(--blue-mid);font-weight:600" data-en="Privacy Policy" data-el="Πολιτική Απορρήτου">Privacy Policy</a>
+              </span>
+            </label>
+          </div>
+          <button type="submit" class="btn-login" data-en="Create Account" data-el="Δημιουργία Λογαριασμού">Create Account</button>
+          <p class="form-footer-note" style="margin-top:14px">
+            <span data-en="Already have an account?" data-el="Έχετε ήδη λογαριασμό;">Already have an account?</span>
+            <a href="#" onclick="switchTab('login');return false" data-en="Sign in" data-el="Σύνδεση">Sign in</a>
+          </p>
+        </form>
+        <div class="success-state" id="registerSuccess">
+          <div class="success-icon">✅</div>
+          <h3 data-en="Account Created!" data-el="Ο Λογαριασμός Δημιουργήθηκε!">Account Created!</h3>
+          <p data-en="Please check your email to verify your account. We'll have you logged in within minutes." data-el="Ελέγξτε το email σας για επαλήθευση λογαριασμού. Θα συνδεθείτε σε λίγα λεπτά.">Please check your email to verify your account. We'll have you logged in within minutes.</p>
+          <button class="btn-login" onclick="switchTab('login')" data-en="Go to Sign In" data-el="Πηγαίνετε στη Σύνδεση">Go to Sign In</button>
+        </div>
+      </div>
+
+      <!-- FORGOT PASSWORD STATE -->
+      <div class="auth-panel" id="forgotPanel">
+        <form id="forgotForm" onsubmit="handleForgot(event)">
+          <div style="margin-bottom:24px">
+            <p style="font-size:.88rem;color:var(--text-muted);line-height:1.6" data-en="Enter your email and we'll send you a secure link to reset your password." data-el="Εισάγετε το email σας και θα σας στείλουμε έναν ασφαλή σύνδεσμο για επαναφορά κωδικού.">Enter your email and we'll send you a secure link to reset your password.</p>
+          </div>
+          <div class="form-group">
+            <label data-en="Email Address" data-el="Διεύθυνση Email">Email Address</label>
+            <div class="input-wrap">
+              <span class="input-icon">✉️</span>
+              <input type="email" required data-en-ph="you@example.com" data-el-ph="you@example.com" placeholder="you@example.com">
+            </div>
+          </div>
+          <button type="submit" class="btn-login" data-en="Send Reset Link" data-el="Αποστολή Συνδέσμου Επαναφοράς">Send Reset Link</button>
+          <p class="form-footer-note" style="margin-top:14px">
+            <a href="#" onclick="switchTab('login');return false" data-en="← Back to Sign In" data-el="← Πίσω στη Σύνδεση">← Back to Sign In</a>
+          </p>
+        </form>
+        <div class="success-state" id="forgotSuccess">
+          <div class="success-icon">📧</div>
+          <h3 data-en="Check Your Email" data-el="Ελέγξτε το Email σας">Check Your Email</h3>
+          <p data-en="We've sent a password reset link to your email address. It expires in 15 minutes." data-el="Έχουμε στείλει έναν σύνδεσμο επαναφοράς κωδικού στη διεύθυνση email σας. Λήγει σε 15 λεπτά.">We've sent a password reset link to your email address. It expires in 15 minutes.</p>
+          <button class="btn-login" onclick="switchTab('login')" data-en="Back to Sign In" data-el="Πίσω στη Σύνδεση">Back to Sign In</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="portal-footer-nav">
+      <span data-en="Need help?" data-el="Χρειάζεστε βοήθεια;">Need help?</span>
+      <a href="tel:2125550198" data-en="Call (212) 555-0198" data-el="Καλέστε (212) 555-0198">Call (212) 555-0198</a> ·
+      <a href="mailto:portal@brightsmilenyc.com" data-en="Email Support" data-el="Email Υποστήριξη">Email Support</a>
+    </div>
+  </div>
+</div>
+
+<script>
+let lang = localStorage.getItem('bsd-lang') || 'en';
+function toggleLang() {
+  lang = lang === 'en' ? 'el' : 'en';
+  localStorage.setItem('bsd-lang', lang);
+  applyLang();
+}
+function applyLang() {
+  document.querySelectorAll('[data-en]').forEach(el => {
+    if (!el.querySelector('[data-en]')) {
+      const val = el.getAttribute('data-' + lang) || el.getAttribute('data-en');
+      if (el.tagName === 'H2' && el.id === '') el.innerHTML = val;
+      else el.textContent = val;
+    }
+  });
+  document.querySelectorAll('[data-en-ph]').forEach(el => {
+    el.placeholder = el.getAttribute('data-' + lang + '-ph') || el.getAttribute('data-en-ph');
+  });
+  const btn = document.getElementById('langToggle');
+  if (btn) btn.textContent = lang === 'en' ? 'ΕΛ' : 'EN';
+  document.documentElement.lang = lang === 'el' ? 'el' : 'en';
+}
+if (lang === 'el') applyLang();
+
+// Also apply to portal-left h2 which has inline HTML
+function applyHeroText() {
+  const h2 = document.querySelector('.portal-hero h2');
+  if (h2) h2.innerHTML = h2.getAttribute('data-' + lang) || h2.getAttribute('data-en');
+}
+applyHeroText();
+
+const origApply = applyLang;
+function applyLang() {
+  origApply();
+  applyHeroText();
+  const btn = document.getElementById('langToggle');
+  if (btn) btn.textContent = lang === 'en' ? 'ΕΛ' : 'EN';
+}
+
+function switchTab(tab) {
+  document.querySelectorAll('.auth-tab').forEach(t => t.classList.remove('active'));
+  document.querySelectorAll('.auth-panel').forEach(p => p.classList.remove('active'));
+  if (tab === 'login') {
+    document.getElementById('loginTab').classList.add('active');
+    document.getElementById('loginPanel').classList.add('active');
+    document.getElementById('formTitle').setAttribute('data-en', 'Welcome back');
+    document.getElementById('formTitle').setAttribute('data-el', 'Καλώς ήρθατε');
+    document.getElementById('formSubtitle').setAttribute('data-en', 'Sign in to access your patient portal');
+    document.getElementById('formSubtitle').setAttribute('data-el', 'Συνδεθείτε για πρόσβαση στην πύλη ασθενών');
+  } else if (tab === 'register') {
+    document.getElementById('registerTab').classList.add('active');
+    document.getElementById('registerPanel').classList.add('active');
+    document.getElementById('formTitle').setAttribute('data-en', 'Create your account');
+    document.getElementById('formTitle').setAttribute('data-el', 'Δημιουργήστε τον λογαριασμό σας');
+    document.getElementById('formSubtitle').setAttribute('data-en', 'Join thousands of patients already using the portal');
+    document.getElementById('formSubtitle').setAttribute('data-el', 'Γίνετε μέλος χιλιάδων ασθενών που χρησιμοποιούν ήδη την πύλη');
+  } else if (tab === 'forgot') {
+    document.getElementById('forgotPanel').classList.add('active');
+    document.getElementById('formTitle').setAttribute('data-en', 'Reset Password');
+    document.getElementById('formTitle').setAttribute('data-el', 'Επαναφορά Κωδικού');
+    document.getElementById('formSubtitle').setAttribute('data-en', 'We\'ll send you a secure reset link');
+    document.getElementById('formSubtitle').setAttribute('data-el', 'Θα σας στείλουμε έναν ασφαλή σύνδεσμο');
+  }
+  applyLang();
+}
+
+function showForgot(e) {
+  e.preventDefault();
+  switchTab('forgot');
+}
+
+function togglePw(id, btn) {
+  const input = document.getElementById(id);
+  const isHidden = input.type === 'password';
+  input.type = isHidden ? 'text' : 'password';
+  btn.setAttribute('data-en', isHidden ? 'Hide' : 'Show');
+  btn.setAttribute('data-el', isHidden ? 'Απόκρυψη' : 'Εμφάνιση');
+  btn.textContent = lang === 'el' ? btn.getAttribute('data-el') : btn.getAttribute('data-en');
+}
+
+function checkStrength(pw) {
+  const fill = document.getElementById('strengthFill');
+  const label = document.getElementById('strengthLabel');
+  let score = 0;
+  if (pw.length >= 8) score++;
+  if (/[A-Z]/.test(pw)) score++;
+  if (/[0-9]/.test(pw)) score++;
+  if (/[^A-Za-z0-9]/.test(pw)) score++;
+  const levels = [
+    { w: '0%', bg: '#e2e8f0', en: 'Too short', el: 'Πολύ σύντομος' },
+    { w: '25%', bg: '#ef4444', en: 'Weak', el: 'Αδύναμος' },
+    { w: '50%', bg: '#f59e0b', en: 'Fair', el: 'Μέτριος' },
+    { w: '75%', bg: '#10b981', en: 'Good', el: 'Καλός' },
+    { w: '100%', bg: '#1a6bcc', en: 'Strong', el: 'Ισχυρός' },
+  ];
+  const l = levels[pw.length === 0 ? 0 : score];
+  fill.style.width = l.w;
+  fill.style.background = l.bg;
+  label.textContent = lang === 'el' ? l.el : l.en;
+}
+
+function handleLogin(e) {
+  e.preventDefault();
+  const btn = e.target.querySelector('.btn-login');
+  btn.textContent = '⏳ ' + (lang === 'el' ? 'Σύνδεση...' : 'Signing in...');
+  btn.disabled = true;
+  setTimeout(() => {
+    e.target.style.display = 'none';
+    document.getElementById('loginSuccess').style.display = 'block';
+  }, 1400);
+}
+
+function handleRegister(e) {
+  e.preventDefault();
+  const btn = e.target.querySelector('.btn-login');
+  btn.textContent = '⏳ ' + (lang === 'el' ? 'Δημιουργία...' : 'Creating account...');
+  btn.disabled = true;
+  setTimeout(() => {
+    e.target.style.display = 'none';
+    document.getElementById('registerSuccess').style.display = 'block';
+  }, 1400);
+}
+
+function handleForgot(e) {
+  e.preventDefault();
+  const btn = e.target.querySelector('.btn-login');
+  btn.textContent = '⏳ ' + (lang === 'el' ? 'Αποστολή...' : 'Sending...');
+  btn.disabled = true;
+  setTimeout(() => {
+    e.target.style.display = 'none';
+    document.getElementById('forgotSuccess').style.display = 'block';
+  }, 1200);
+}
+
+function socialLogin(provider) {
+  alert((lang === 'el' ? 'Σύνδεση με ' : 'Continue with ') + provider + (lang === 'el' ? ' — σύντομα διαθέσιμο!' : ' — coming soon!'));
+}
+</script>
+</body>
+</html>

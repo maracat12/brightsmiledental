@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Emergency Dental Care | Bright Smile Dental</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Playfair+Display:wght@400;600;700&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root { --blue-deep: #0a2540; --blue-mid: #1a6fbf; --blue-light: #2e9cef; --blue-pale: #e8f4fd; --accent: #00c9a7; --red: #ef4444; --red-pale: #fef2f2; --white: #ffffff; --gray-50: #f8fafc; --gray-100: #f1f5f9; --gray-300: #cbd5e1; --gray-500: #64748b; --gray-700: #334155; --shadow-sm: 0 2px 8px rgba(10,37,64,.08); --shadow-md: 0 8px 30px rgba(10,37,64,.12); --shadow-lg: 0 20px 60px rgba(10,37,64,.18); --radius: 14px; --transition: .35s cubic-bezier(.4,0,.2,1); }
+    html { scroll-behavior: smooth; } body { font-family: 'Inter', sans-serif; color: var(--gray-700); background: var(--white); overflow-x: hidden; }
+    .reveal { opacity: 0; transform: translateY(40px); transition: opacity .7s ease, transform .7s ease; } .reveal.visible { opacity: 1; transform: translateY(0); }
+    .reveal-left { opacity: 0; transform: translateX(-50px); transition: opacity .7s ease, transform .7s ease; } .reveal-right { opacity: 0; transform: translateX(50px); transition: opacity .7s ease, transform .7s ease; }
+    .reveal-left.visible, .reveal-right.visible { opacity: 1; transform: translateX(0); }
+    nav { position: fixed; top: 0; left: 0; right: 0; z-index: 1000; display: flex; align-items: center; justify-content: space-between; padding: 0 5%; height: 72px; background: rgba(255,255,255,.92); backdrop-filter: blur(12px); border-bottom: 1px solid rgba(10,37,64,.07); transition: box-shadow var(--transition); }
+    nav.scrolled { box-shadow: var(--shadow-md); }
+    .nav-logo { display: flex; align-items: center; gap: 10px; font-family: 'Playfair Display', serif; font-size: 1.4rem; font-weight: 700; color: var(--blue-deep); text-decoration: none; } .nav-logo span { color: var(--blue-light); }
+    .logo-icon { width: 38px; height: 38px; background: linear-gradient(135deg, var(--blue-mid), var(--blue-light)); border-radius: 10px; display: flex; align-items: center; justify-content: center; color: #fff; font-size: 1.1rem; }
+    .nav-links { display: flex; align-items: center; gap: 36px; list-style: none; }
+    .nav-links a { text-decoration: none; color: var(--gray-700); font-weight: 500; font-size: .9rem; position: relative; padding-bottom: 3px; transition: color var(--transition); }
+    .nav-links a::after { content: ''; position: absolute; bottom: 0; left: 0; width: 0; height: 2px; background: var(--blue-light); transition: width var(--transition); }
+    .nav-links a:hover { color: var(--blue-light); } .nav-links a:hover::after { width: 100%; }
+    .btn { display: inline-flex; align-items: center; gap: 8px; padding: 12px 26px; border-radius: 50px; font-weight: 600; font-size: .9rem; cursor: pointer; text-decoration: none; border: none; transition: transform var(--transition), box-shadow var(--transition); }
+    .btn-primary { background: linear-gradient(135deg, var(--blue-mid), var(--blue-light)); color: #fff; box-shadow: 0 4px 18px rgba(46,156,239,.35); } .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 8px 28px rgba(46,156,239,.5); }
+    .btn-red { background: linear-gradient(135deg, #dc2626, var(--red)); color: #fff; box-shadow: 0 4px 18px rgba(239,68,68,.35); } .btn-red:hover { transform: translateY(-2px); box-shadow: 0 8px 28px rgba(239,68,68,.5); }
+    .btn-outline { background: transparent; color: var(--white); border: 2px solid rgba(255,255,255,.7); } .btn-outline:hover { background: rgba(255,255,255,.15); transform: translateY(-2px); }
+    .btn-dark { background: var(--blue-deep); color: #fff; box-shadow: 0 4px 18px rgba(10,37,64,.3); } .btn-dark:hover { transform: translateY(-2px); box-shadow: 0 8px 28px rgba(10,37,64,.4); }
+    .nav-actions { display: flex; align-items: center; gap: 10px; }
+    .lang-toggle { padding: 6px 14px; border-radius: 50px; border: 1.5px solid #ef4444; background: transparent; color: #ef4444; font-weight: 700; font-size: .8rem; cursor: pointer; transition: all var(--transition); white-space: nowrap; font-family: inherit; }
+    .lang-toggle:hover { background: #ef4444; color: #fff; }
+    .hamburger { display: none; flex-direction: column; gap: 5px; cursor: pointer; padding: 6px; } .hamburger span { display: block; width: 24px; height: 2px; background: var(--gray-700); border-radius: 2px; transition: var(--transition); }
+    .hamburger.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); } .hamburger.open span:nth-child(2) { opacity: 0; } .hamburger.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+    #svc-hero { min-height: 68vh; background: linear-gradient(135deg, #1a0a0a 0%, #3d0f0f 40%, #7f1d1d 75%, #ef4444 100%); display: flex; align-items: center; position: relative; overflow: hidden; padding: 110px 5% 70px; }
+    .hero-bg-shapes { position: absolute; inset: 0; overflow: hidden; pointer-events: none; }
+    .shape { position: absolute; border-radius: 50%; background: rgba(255,255,255,.04); animation: float 8s ease-in-out infinite; }
+    .shape-1 { width: 500px; height: 500px; top: -150px; right: -100px; } .shape-2 { width: 280px; height: 280px; bottom: -80px; left: -60px; animation-delay: 3s; } .shape-3 { width: 180px; height: 180px; top: 40%; right: 18%; animation-delay: 1.5s; }
+    @keyframes float { 0%,100%{transform:translateY(0) scale(1)} 50%{transform:translateY(-20px) scale(1.03)} }
+    @keyframes slideDown { from{opacity:0;transform:translateY(-20px)} to{opacity:1;transform:translateY(0)} }
+    @keyframes pulse { 0%,100%{box-shadow:0 0 0 3px rgba(0,201,167,.25)} 50%{box-shadow:0 0 0 6px rgba(0,201,167,.1)} }
+    @keyframes pulsered { 0%,100%{box-shadow:0 0 0 3px rgba(239,68,68,.3)} 50%{box-shadow:0 0 0 8px rgba(239,68,68,.1)} }
+    .breadcrumb { display: flex; align-items: center; gap: 8px; font-size: .82rem; color: rgba(255,255,255,.6); margin-bottom: 20px; position: relative; z-index: 2; animation: slideDown .6s ease both; }
+    .breadcrumb a { color: rgba(255,255,255,.75); text-decoration: none; transition: color var(--transition); } .breadcrumb a:hover { color: #fff; } .breadcrumb span { color: rgba(255,255,255,.4); }
+    .hero-content { position: relative; z-index: 2; max-width: 640px; }
+    .hero-badge { display: inline-flex; align-items: center; gap: 8px; background: rgba(255,255,255,.12); color: rgba(255,255,255,.9); border: 1px solid rgba(255,255,255,.2); border-radius: 50px; padding: 7px 18px; font-size: .82rem; font-weight: 600; letter-spacing: .05em; margin-bottom: 20px; backdrop-filter: blur(6px); animation: slideDown .8s ease both; }
+    .hero-badge .dot { width: 8px; height: 8px; border-radius: 50%; background: #fca5a5; box-shadow: 0 0 0 3px rgba(252,165,165,.3); animation: pulsered 2s infinite; }
+    .hero-title { font-family: 'Playfair Display', serif; font-size: clamp(2.2rem, 4.5vw, 3.4rem); font-weight: 700; line-height: 1.15; color: var(--white); margin-bottom: 18px; }
+    .hero-title .accent { color: #fca5a5; }
+    .hero-subtitle { font-size: 1.05rem; color: rgba(255,255,255,.78); line-height: 1.75; margin-bottom: 34px; max-width: 520px; }
+    .hero-cta { display: flex; gap: 16px; flex-wrap: wrap; margin-bottom: 46px; }
+    .hero-stats { display: flex; gap: 36px; flex-wrap: wrap; padding-top: 28px; border-top: 1px solid rgba(255,255,255,.15); }
+    .stat { color: var(--white); } .stat-number { font-size: 1.7rem; font-weight: 800; display: block; } .stat-label { font-size: .76rem; color: rgba(255,255,255,.65); font-weight: 500; text-transform: uppercase; letter-spacing: .06em; }
+    /* URGENT BANNER */
+    .urgent-banner { background: var(--red-pale); border: 2px solid var(--red); border-radius: 16px; padding: 24px 28px; margin-bottom: 48px; display: flex; gap: 18px; align-items: flex-start; }
+    .urgent-icon { font-size: 2rem; flex-shrink: 0; }
+    .urgent-banner h3 { font-size: 1.1rem; font-weight: 700; color: var(--red); margin-bottom: 6px; }
+    .urgent-banner p { font-size: .9rem; color: #7f1d1d; line-height: 1.6; }
+    .urgent-banner a { color: var(--red); font-weight: 700; }
+    section { padding: 88px 5%; }
+    .section-tag { display: inline-block; color: var(--blue-mid); background: var(--blue-pale); border-radius: 50px; padding: 5px 16px; font-size: .78rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; margin-bottom: 14px; }
+    .section-title { font-family: 'Playfair Display', serif; font-size: clamp(1.7rem, 3vw, 2.4rem); font-weight: 700; color: var(--blue-deep); line-height: 1.25; margin-bottom: 16px; }
+    .section-sub { font-size: 1rem; color: var(--gray-500); line-height: 1.75; max-width: 560px; }
+    .section-header { margin-bottom: 54px; } .center { text-align: center; } .center .section-sub { margin: 0 auto; }
+    #overview { background: var(--white); }
+    .overview-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 72px; align-items: start; }
+    .overview-visual { border-radius: 24px; overflow: hidden; box-shadow: var(--shadow-lg); aspect-ratio: 4/3; background: linear-gradient(135deg, #fef2f2, #fecaca); display: flex; align-items: center; justify-content: center; text-align: center; }
+    .visual-placeholder .big-icon { font-size: 6rem; display: block; margin-bottom: 12px; } .visual-placeholder p { color: #dc2626; font-weight: 600; font-size: .95rem; opacity: .75; }
+    .overview-features { display: flex; flex-direction: column; gap: 18px; margin: 28px 0; }
+    .feature-item { display: flex; gap: 14px; }
+    .feature-check { width: 26px; height: 26px; border-radius: 50%; flex-shrink: 0; margin-top: 2px; background: linear-gradient(135deg, #dc2626, var(--red)); color: #fff; display: flex; align-items: center; justify-content: center; font-size: .75rem; }
+    .feature-item h4 { font-size: .95rem; font-weight: 600; color: var(--blue-deep); margin-bottom: 3px; } .feature-item p { font-size: .85rem; color: var(--gray-500); line-height: 1.6; }
+    /* EMERGENCY TYPES */
+    #emergency-types { background: var(--gray-50); }
+    .emergency-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 22px; }
+    .emergency-card { background: var(--white); border-radius: 18px; padding: 28px 24px; box-shadow: var(--shadow-sm); border: 1px solid var(--gray-100); border-left: 4px solid var(--red); transition: transform var(--transition), box-shadow var(--transition); }
+    .emergency-card:hover { transform: translateY(-5px); box-shadow: var(--shadow-md); }
+    .emergency-card .e-icon { font-size: 1.8rem; margin-bottom: 12px; display: block; }
+    .emergency-card h3 { font-size: .97rem; font-weight: 700; color: var(--blue-deep); margin-bottom: 8px; } .emergency-card p { font-size: .85rem; color: var(--gray-500); line-height: 1.65; }
+    #how-it-works { background: var(--white); }
+    .steps-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 28px; }
+    .step-card { background: var(--gray-50); border-radius: 20px; padding: 32px 26px; box-shadow: var(--shadow-sm); border: 1px solid var(--gray-100); transition: transform var(--transition), box-shadow var(--transition); }
+    .step-card:hover { transform: translateY(-6px); box-shadow: var(--shadow-md); }
+    .step-num { font-size: 3.5rem; font-weight: 800; line-height: 1; color: var(--blue-pale); margin-bottom: 16px; display: block; }
+    .step-icon { font-size: 1.8rem; margin-bottom: 12px; display: block; }
+    .step-card h3 { font-size: 1rem; font-weight: 700; color: var(--blue-deep); margin-bottom: 8px; } .step-card p { font-size: .87rem; color: var(--gray-500); line-height: 1.65; }
+    #benefits { background: var(--gray-50); }
+    .benefits-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 24px; }
+    .benefit-card { background: var(--white); border-radius: 18px; padding: 30px 26px; border: 1px solid var(--gray-100); transition: transform var(--transition), box-shadow var(--transition); }
+    .benefit-card:hover { transform: translateY(-5px); box-shadow: var(--shadow-md); }
+    .benefit-icon { width: 54px; height: 54px; border-radius: 14px; display: flex; align-items: center; justify-content: center; font-size: 1.5rem; margin-bottom: 16px; background: var(--red-pale); }
+    .benefit-card h3 { font-size: 1rem; font-weight: 700; color: var(--blue-deep); margin-bottom: 8px; } .benefit-card p { font-size: .87rem; color: var(--gray-500); line-height: 1.65; }
+    #pricing { background: var(--white); }
+    .pricing-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 28px; align-items: start; }
+    .pricing-card { background: var(--gray-50); border-radius: 24px; padding: 38px 32px; box-shadow: var(--shadow-sm); border: 2px solid var(--gray-100); transition: transform var(--transition), box-shadow var(--transition); position: relative; }
+    .pricing-card:hover { transform: translateY(-6px); box-shadow: var(--shadow-md); }
+    .pricing-card.popular { background: var(--white); border-color: var(--red); box-shadow: 0 8px 40px rgba(239,68,68,.12); }
+    .popular-badge { position: absolute; top: -14px; left: 50%; transform: translateX(-50%); background: linear-gradient(135deg, #dc2626, var(--red)); color: #fff; font-size: .75rem; font-weight: 700; padding: 5px 18px; border-radius: 50px; white-space: nowrap; }
+    .pricing-name { font-size: .85rem; font-weight: 700; color: var(--red); text-transform: uppercase; letter-spacing: .08em; margin-bottom: 10px; }
+    .pricing-price { font-size: 2.6rem; font-weight: 800; color: var(--blue-deep); line-height: 1; margin-bottom: 6px; } .pricing-price span { font-size: 1rem; font-weight: 500; color: var(--gray-500); }
+    .pricing-desc { font-size: .87rem; color: var(--gray-500); margin-bottom: 28px; line-height: 1.6; }
+    .pricing-features { list-style: none; display: flex; flex-direction: column; gap: 12px; margin-bottom: 30px; }
+    .pricing-features li { display: flex; gap: 10px; font-size: .88rem; color: var(--gray-700); align-items: flex-start; } .pricing-features li::before { content: '✓'; color: var(--accent); font-weight: 700; flex-shrink: 0; }
+    .pricing-btn { width: 100%; justify-content: center; border-radius: 12px; padding: 14px; }
+    #faq { background: var(--gray-50); }
+    .faq-list { max-width: 780px; margin: 0 auto; display: flex; flex-direction: column; gap: 14px; }
+    .faq-item { border: 1.5px solid var(--gray-100); border-radius: 16px; overflow: hidden; background: var(--white); transition: border-color var(--transition), box-shadow var(--transition); }
+    .faq-item.open { border-color: var(--red); box-shadow: 0 4px 20px rgba(239,68,68,.08); }
+    .faq-q { width: 100%; background: none; border: none; cursor: pointer; display: flex; align-items: center; justify-content: space-between; padding: 22px 26px; text-align: left; gap: 16px; }
+    .faq-q span { font-size: .97rem; font-weight: 600; color: var(--blue-deep); }
+    .faq-icon { width: 28px; height: 28px; border-radius: 50%; flex-shrink: 0; background: var(--red-pale); color: var(--red); display: flex; align-items: center; justify-content: center; font-size: 1.1rem; font-weight: 700; transition: transform var(--transition), background var(--transition); }
+    .faq-item.open .faq-icon { transform: rotate(45deg); background: var(--red); color: #fff; }
+    .faq-a { max-height: 0; overflow: hidden; transition: max-height .4s ease; padding: 0 26px; }
+    .faq-a p { font-size: .92rem; color: var(--gray-500); line-height: 1.75; padding-bottom: 22px; }
+    .faq-item.open .faq-a { max-height: 300px; }
+    #cta-contact { background: linear-gradient(135deg, #1a0a0a 0%, #3d0f0f 60%, #7f1d1d 100%); position: relative; overflow: hidden; }
+    .cta-contact-grid { display: grid; grid-template-columns: 1fr 1.4fr; gap: 64px; align-items: start; position: relative; z-index: 2; }
+    .cta-info .section-tag { background: rgba(255,255,255,.12); color: rgba(255,255,255,.9); } .cta-info .section-title { color: var(--white); } .cta-info .section-sub { color: rgba(255,255,255,.7); max-width: 380px; }
+    .contact-details { margin-top: 32px; display: flex; flex-direction: column; gap: 20px; }
+    .contact-item { display: flex; gap: 14px; align-items: flex-start; }
+    .contact-icon { width: 44px; height: 44px; border-radius: 12px; background: rgba(255,255,255,.1); border: 1px solid rgba(255,255,255,.15); display: flex; align-items: center; justify-content: center; font-size: 1.1rem; flex-shrink: 0; transition: background var(--transition); }
+    .contact-item:hover .contact-icon { background: rgba(255,255,255,.18); } .contact-item h4 { color: rgba(255,255,255,.6); font-size: .75rem; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; margin-bottom: 3px; } .contact-item p { color: var(--white); font-size: .9rem; font-weight: 500; }
+    .contact-form-wrap { background: var(--white); border-radius: 24px; padding: 40px 36px; box-shadow: var(--shadow-lg); }
+    .form-title { font-family: 'Playfair Display', serif; font-size: 1.4rem; font-weight: 700; color: var(--blue-deep); margin-bottom: 26px; }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    .form-group { margin-bottom: 18px; } .form-group label { display: block; font-size: .82rem; font-weight: 600; color: var(--gray-700); margin-bottom: 7px; }
+    .form-group input, .form-group select, .form-group textarea { width: 100%; padding: 12px 15px; border: 1.5px solid var(--gray-300); border-radius: 10px; font-family: inherit; font-size: .9rem; color: var(--gray-700); background: var(--gray-50); outline: none; appearance: none; transition: border-color var(--transition), box-shadow var(--transition), background var(--transition); }
+    .form-group input:focus, .form-group select:focus, .form-group textarea:focus { border-color: var(--red); box-shadow: 0 0 0 4px rgba(239,68,68,.1); background: var(--white); }
+    .form-group textarea { resize: vertical; min-height: 100px; }
+    .form-submit { width: 100%; padding: 14px; font-size: 1rem; border-radius: 12px; justify-content: center; }
+    .form-success { display: none; text-align: center; padding: 24px; color: var(--red); font-weight: 600; } .form-success .check { font-size: 2.5rem; margin-bottom: 10px; display: block; }
+    footer { background: var(--blue-deep); color: rgba(255,255,255,.7); padding: 60px 5% 30px; }
+    .footer-grid { display: grid; grid-template-columns: 2fr 1fr 1fr 1.2fr; gap: 48px; margin-bottom: 48px; }
+    .footer-brand .nav-logo { margin-bottom: 16px; } .footer-brand p { font-size: .88rem; line-height: 1.7; max-width: 280px; }
+    .footer-social { display: flex; gap: 10px; margin-top: 20px; }
+    .social-btn { width: 38px; height: 38px; border-radius: 10px; background: rgba(255,255,255,.08); border: 1px solid rgba(255,255,255,.12); display: flex; align-items: center; justify-content: center; color: rgba(255,255,255,.7); text-decoration: none; font-size: .9rem; transition: background var(--transition), color var(--transition), transform var(--transition); } .social-btn:hover { background: var(--blue-mid); color: #fff; transform: translateY(-2px); }
+    .footer-col h4 { color: var(--white); font-size: .9rem; font-weight: 700; margin-bottom: 18px; } .footer-col ul { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+    .footer-col ul li a { color: rgba(255,255,255,.65); text-decoration: none; font-size: .87rem; transition: color var(--transition), padding-left var(--transition); display: inline-block; } .footer-col ul li a:hover { color: var(--blue-light); padding-left: 4px; }
+    .footer-hours { display: flex; flex-direction: column; gap: 8px; } .hour-row { display: flex; justify-content: space-between; font-size: .84rem; } .hour-row .day { color: rgba(255,255,255,.5); } .hour-row .time { color: rgba(255,255,255,.85); font-weight: 500; }
+    .footer-bottom { border-top: 1px solid rgba(255,255,255,.08); padding-top: 24px; display: flex; align-items: center; justify-content: space-between; font-size: .82rem; flex-wrap: wrap; gap: 12px; } .footer-bottom a { color: var(--blue-light); text-decoration: none; }
+    #scrollTop { position: fixed; bottom: 30px; right: 30px; z-index: 999; width: 46px; height: 46px; border-radius: 12px; background: linear-gradient(135deg, #dc2626, var(--red)); color: #fff; border: none; cursor: pointer; font-size: 1.1rem; display: flex; align-items: center; justify-content: center; box-shadow: 0 4px 16px rgba(239,68,68,.4); opacity: 0; pointer-events: none; transition: opacity var(--transition), transform var(--transition); }
+    #scrollTop.show { opacity: 1; pointer-events: all; } #scrollTop:hover { transform: translateY(-3px); }
+    @media (max-width: 900px) { .hamburger { display: flex; } .nav-menu { position: fixed; top: 72px; left: 0; right: 0; background: rgba(255,255,255,.97); backdrop-filter: blur(12px); padding: 24px 5% 32px; transform: translateY(-110%); opacity: 0; transition: transform var(--transition), opacity var(--transition); border-bottom: 1px solid var(--gray-100); box-shadow: var(--shadow-md); } .nav-menu.open { transform: translateY(0); opacity: 1; } .nav-links { flex-direction: column; gap: 0; } .nav-links li { border-bottom: 1px solid var(--gray-100); } .nav-links a { display: block; padding: 14px 0; font-size: 1rem; } .nav-links a::after { display: none; } .nav-cta { margin-top: 16px; } .overview-grid { grid-template-columns: 1fr; gap: 36px; } .cta-contact-grid { grid-template-columns: 1fr; gap: 36px; } .footer-grid { grid-template-columns: 1fr 1fr; gap: 36px; } .form-row { grid-template-columns: 1fr; } }
+    @media (max-width: 600px) { section { padding: 68px 5%; } .footer-grid { grid-template-columns: 1fr; } .contact-form-wrap { padding: 28px 20px; } .hero-stats { gap: 20px; } }
+  </style>
+</head>
+<body>
+<nav id="navbar">
+  <a class="nav-logo" href="bright-smile-dental.html"><div class="logo-icon">🦷</div>Bright<span>Smile</span></a>
+  <div class="nav-menu" id="navMenu">
+    <ul class="nav-links">
+      <li><a href="bright-smile-dental.html#services" data-en="Services" data-el="Υπηρεσίες">Services</a></li>
+      <li><a href="about-us.html" data-en="About" data-el="Σχετικά">About</a></li>
+      <li><a href="patient-reviews.html" data-en="Reviews" data-el="Κριτικές">Reviews</a></li>
+      <li><a href="#cta-contact" data-en="Contact" data-el="Επικοινωνία">Contact</a></li>
+    </ul>
+  </div>
+  <div class="nav-actions">
+    <button class="lang-toggle" id="langToggle" onclick="toggleLang()">ΕΛ</button>
+    <a href="#cta-contact" class="btn btn-red nav-cta" data-en="Emergency Booking" data-el="Επείγουσα Κράτηση">Emergency Booking</a>
+    <div class="hamburger" id="hamburger"><span></span><span></span><span></span></div>
+  </div>
+</nav>
+
+<section id="svc-hero">
+  <div class="hero-bg-shapes"><div class="shape shape-1"></div><div class="shape shape-2"></div><div class="shape shape-3"></div></div>
+  <div class="hero-content">
+    <div class="breadcrumb"><a href="bright-smile-dental.html">Home</a><span>›</span><a href="bright-smile-dental.html#services">Services</a><span>›</span> Emergency Care</div>
+    <div class="hero-badge"><span class="dot"></span> Same-Day Emergency Appointments</div>
+    <h1 class="hero-title">Emergency<br><span class="accent">Dental Care</span></h1>
+    <p class="hero-subtitle">Dental emergencies don't wait — and neither do we. Call us now and we'll get you seen the same day, with fast, expert pain relief that makes a real difference.</p>
+    <div class="hero-cta">
+      <a href="tel:2125550198" class="btn btn-red">📞 Call Now: (212) 555-0198</a>
+      <a href="#cta-contact" class="btn btn-outline">Book Online →</a>
+    </div>
+    <div class="hero-stats">
+      <div class="stat"><span class="stat-number">Same</span><span class="stat-label">Day Appointments</span></div>
+      <div class="stat"><span class="stat-number">2hr</span><span class="stat-label">Average Response</span></div>
+      <div class="stat"><span class="stat-number">7 Days</span><span class="stat-label">A Week</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="overview">
+  <div class="urgent-banner reveal">
+    <div class="urgent-icon">🚨</div>
+    <div>
+      <h3>Experiencing a Dental Emergency Right Now?</h3>
+      <p>Call us immediately at <a href="tel:2125550198">(212) 555-0198</a>. We keep emergency slots open every day for same-day appointments. If you're in severe pain or have significant bleeding that won't stop, call 911 or go to your nearest emergency room.</p>
+    </div>
+  </div>
+  <div class="overview-grid">
+    <div class="reveal-left">
+      <span class="section-tag">Emergency Care</span>
+      <h2 class="section-title">Fast Relief When You Need It Most</h2>
+      <p class="section-sub">Dental pain can be debilitating, and delays in treatment can turn a manageable problem into a serious one. Our dedicated emergency team prioritises your case and works to provide immediate relief followed by a clear treatment plan.</p>
+      <div class="overview-features">
+        <div class="feature-item"><div class="feature-check">!</div><div><h4>Same-Day Appointments</h4><p>We reserve emergency slots daily. Call before noon for a same-day appointment in most cases.</p></div></div>
+        <div class="feature-item"><div class="feature-check">!</div><div><h4>Immediate Pain Relief</h4><p>Fast-acting local anaesthesia and medication to eliminate pain while we diagnose and plan your treatment.</p></div></div>
+        <div class="feature-item"><div class="feature-check">!</div><div><h4>Full Diagnostic Workup</h4><p>Digital X-rays and examination on arrival to understand the full picture before treating — never guesswork.</p></div></div>
+        <div class="feature-item"><div class="feature-check">!</div><div><h4>Clear Follow-Up Plan</h4><p>You'll leave with a complete written treatment plan, prescription if needed, and a follow-up booked.</p></div></div>
+      </div>
+      <a href="tel:2125550198" class="btn btn-red">📞 Call for Emergency Appointment</a>
+    </div>
+    <div class="overview-visual reveal-right">
+      <div class="visual-placeholder"><span class="big-icon">🚑</span><p>Emergency Dental Care</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="emergency-types">
+  <div class="section-header center reveal">
+    <span class="section-tag">We Treat These Emergencies</span>
+    <h2 class="section-title">What Counts as a Dental Emergency?</h2>
+    <p class="section-sub">Any situation causing severe pain, bleeding, swelling, or risk of tooth loss requires urgent care. Here are the most common emergencies we treat.</p>
+  </div>
+  <div class="emergency-grid">
+    <div class="emergency-card reveal" style="transition-delay:.05s"><span class="e-icon">😣</span><h3>Severe Toothache</h3><p>Intense, throbbing pain that doesn't respond to over-the-counter medication often signals infection or nerve damage needing immediate treatment.</p></div>
+    <div class="emergency-card reveal" style="transition-delay:.1s"><span class="e-icon">🦷</span><h3>Knocked-Out Tooth</h3><p>Time-critical — a tooth can often be re-implanted if you reach us within 30–60 minutes. Keep it moist in milk or saliva and call immediately.</p></div>
+    <div class="emergency-card reveal" style="transition-delay:.15s"><span class="e-icon">💥</span><h3>Cracked or Broken Tooth</h3><p>Fractures that cause pain on biting or sensitivity to temperature need urgent care to prevent infection and save the tooth.</p></div>
+    <div class="emergency-card reveal" style="transition-delay:.2s"><span class="e-icon">🫦</span><h3>Dental Abscess</h3><p>Swelling in the jaw or face, fever, and pus indicate a serious infection. This is a medical emergency — call us or go to an ER immediately.</p></div>
+    <div class="emergency-card reveal" style="transition-delay:.25s"><span class="e-icon">🩸</span><h3>Uncontrolled Bleeding</h3><p>Bleeding from the mouth that doesn't stop with pressure after 10–15 minutes requires urgent dental evaluation.</p></div>
+    <div class="emergency-card reveal" style="transition-delay:.3s"><span class="e-icon">🔩</span><h3>Lost Crown or Filling</h3><p>An exposed tooth surface is sensitive and vulnerable. We can re-cement or replace your crown or filling the same day in most cases.</p></div>
+    <div class="emergency-card reveal" style="transition-delay:.35s"><span class="e-icon">😬</span><h3>Broken Denture or Wire</h3><p>A broken brace wire or denture fracture causing discomfort or lacerations needs prompt attention to prevent further injury.</p></div>
+    <div class="emergency-card reveal" style="transition-delay:.4s"><span class="e-icon">🫠</span><h3>Soft Tissue Injury</h3><p>Deep cuts or lacerations to the tongue, cheeks, or gums from trauma may require suturing and professional assessment.</p></div>
+  </div>
+</section>
+
+<section id="how-it-works">
+  <div class="section-header center reveal">
+    <span class="section-tag">What to Expect</span>
+    <h2 class="section-title">Your Emergency Visit, Step by Step</h2>
+    <p class="section-sub">From your call to our clinic, every step is designed to get you out of pain and back to normal as quickly as possible.</p>
+  </div>
+  <div class="steps-grid">
+    <div class="step-card reveal" style="transition-delay:.05s"><span class="step-num">01</span><span class="step-icon">📞</span><h3>Call Us First</h3><p>Call (212) 555-0198. Our team will triage your situation, give you immediate first-aid advice, and book you the earliest available slot.</p></div>
+    <div class="step-card reveal" style="transition-delay:.1s"><span class="step-num">02</span><span class="step-icon">🚗</span><h3>Come In</h3><p>Arrive at our clinic. Walk-ins with documented emergencies are seen in order — we always hold emergency slots.</p></div>
+    <div class="step-card reveal" style="transition-delay:.15s"><span class="step-num">03</span><span class="step-icon">🔬</span><h3>Assessment & X-Ray</h3><p>Immediate digital X-ray and full examination to diagnose the problem accurately before any treatment begins.</p></div>
+    <div class="step-card reveal" style="transition-delay:.2s"><span class="step-num">04</span><span class="step-icon">💊</span><h3>Pain Relief First</h3><p>We prioritise getting you comfortable. Local anaesthesia and prescribed pain medication provide fast, effective relief.</p></div>
+    <div class="step-card reveal" style="transition-delay:.25s"><span class="step-num">05</span><span class="step-icon">🔧</span><h3>Emergency Treatment</h3><p>The emergency issue is stabilised — whether that's extracting a badly infected tooth, re-cementing a crown, or draining an abscess.</p></div>
+    <div class="step-card reveal" style="transition-delay:.3s"><span class="step-num">06</span><span class="step-icon">📋</span><h3>Follow-Up Plan</h3><p>You receive a clear written treatment plan, a prescription if needed, aftercare instructions, and your next appointment booked before you leave.</p></div>
+  </div>
+</section>
+
+<section id="benefits">
+  <div class="section-header center reveal">
+    <span class="section-tag">Why Choose Us</span>
+    <h2 class="section-title">Why Patients Trust Us in an Emergency</h2>
+    <p class="section-sub">When pain strikes, you need fast, expert care from a team you can trust — that's exactly what we deliver, every time.</p>
+  </div>
+  <div class="benefits-grid">
+    <div class="benefit-card reveal" style="transition-delay:.05s"><div class="benefit-icon">⚡</div><h3>Same-Day Service</h3><p>We hold emergency slots every single day so you're never turned away or told to wait a week when you're in serious pain.</p></div>
+    <div class="benefit-card reveal" style="transition-delay:.1s"><div class="benefit-icon">👨‍⚕️</div><h3>Expert Team</h3><p>Our emergency dentists are experienced in all aspects of urgent care, from pain management to complex extractions and abscess drainage.</p></div>
+    <div class="benefit-card reveal" style="transition-delay:.15s"><div class="benefit-icon">💉</div><h3>Effective Anaesthesia</h3><p>We use advanced anaesthesia protocols that work even for infected teeth — we will get you numb and comfortable before any treatment.</p></div>
+    <div class="benefit-card reveal" style="transition-delay:.2s"><div class="benefit-icon">📱</div><h3>On-Call Advice</h3><p>Call us anytime during hours for immediate telephone triage and first-aid guidance while you make your way to the clinic.</p></div>
+    <div class="benefit-card reveal" style="transition-delay:.25s"><div class="benefit-icon">💳</div><h3>Insurance Accepted</h3><p>Most emergency treatments are covered by dental insurance. We process claims on the spot and offer payment plans for uninsured patients.</p></div>
+    <div class="benefit-card reveal" style="transition-delay:.3s"><div class="benefit-icon">🤝</div><h3>Compassionate Care</h3><p>We know you're scared and in pain. Our team's first priority is always your comfort and your peace of mind — not just the treatment.</p></div>
+  </div>
+</section>
+
+<section id="pricing">
+  <div class="section-header center reveal">
+    <span class="section-tag">Transparent Fees</span>
+    <h2 class="section-title">Emergency Treatment Pricing</h2>
+    <p class="section-sub">Clear, upfront fees with no surprises — we'll quote you before any treatment begins.</p>
+  </div>
+  <div class="pricing-grid">
+    <div class="pricing-card reveal" style="transition-delay:.05s">
+      <div class="pricing-name">Emergency Exam</div>
+      <div class="pricing-price">$95 <span>/ visit</span></div>
+      <div class="pricing-desc">Priority examination, digital X-rays, diagnosis, and written treatment plan.</div>
+      <ul class="pricing-features"><li>Same-day appointment</li><li>Full digital X-ray series</li><li>Written diagnosis & plan</li><li>Immediate pain assessment</li><li>Credited toward treatment</li></ul>
+      <a href="tel:2125550198" class="btn btn-dark pricing-btn">Call Now</a>
+    </div>
+    <div class="pricing-card popular reveal" style="transition-delay:.1s">
+      <div class="popular-badge">🚨 Most Common</div>
+      <div class="pricing-name">Emergency Treatment</div>
+      <div class="pricing-price">From $150 <span>/ procedure</span></div>
+      <div class="pricing-desc">Same-day treatment of your emergency — extraction, re-cementing, draining, or stabilisation.</div>
+      <ul class="pricing-features"><li>Crown or filling re-cementation</li><li>Emergency extraction</li><li>Abscess drainage</li><li>Broken tooth stabilisation</li><li>Prescription if required</li><li>Follow-up appointment included</li></ul>
+      <a href="tel:2125550198" class="btn btn-red pricing-btn">📞 Call Immediately</a>
+    </div>
+    <div class="pricing-card reveal" style="transition-delay:.15s">
+      <div class="pricing-name">After-Hours Premium</div>
+      <div class="pricing-price">$195 <span>/ visit</span></div>
+      <div class="pricing-desc">For after-hours urgent care on evenings and weekends outside regular clinic hours.</div>
+      <ul class="pricing-features"><li>Evenings & weekend coverage</li><li>Same service as regular hours</li><li>On-call dentist responds within 30 min</li><li>Full treatment where possible</li><li>Most insurance covers at regular rate</li></ul>
+      <a href="tel:2125550198" class="btn btn-dark pricing-btn">After-Hours Line</a>
+    </div>
+  </div>
+  <p style="text-align:center;margin-top:28px;font-size:.85rem;color:var(--gray-500);">Most dental insurance covers emergency exams and treatment. We never let cost delay emergency care — speak to our team about options.</p>
+</section>
+
+<section id="faq">
+  <div class="section-header center reveal">
+    <span class="section-tag">FAQ</span>
+    <h2 class="section-title">Emergency Care Questions</h2>
+    <p class="section-sub">Answers to the most common questions we receive about dental emergencies.</p>
+  </div>
+  <div class="faq-list">
+    <div class="faq-item"><button class="faq-q"><span>How quickly can I get an emergency appointment?</span><div class="faq-icon">+</div></button><div class="faq-a"><p>In most cases, same-day — often within a few hours of calling. We reserve dedicated emergency slots every day for this purpose. If you call before noon, you can typically be seen the same afternoon. Please call rather than emailing for the fastest response to an emergency.</p></div></div>
+    <div class="faq-item"><button class="faq-q"><span>My tooth was knocked out — what should I do right now?</span><div class="faq-icon">+</div></button><div class="faq-a"><p>Act fast: a knocked-out adult tooth can often be successfully re-implanted if you act within 30–60 minutes. Do NOT scrub the tooth. Handle it by the crown (top) only. Rinse gently with milk or clean water. If possible, reinsert it into the socket and bite gently on a cloth to hold it. If not, store it in milk or between your cheek and gum, and call us immediately — this is a true dental emergency.</p></div></div>
+    <div class="faq-item"><button class="faq-q"><span>Do you see walk-in emergency patients?</span><div class="faq-icon">+</div></button><div class="faq-a"><p>Yes — we accept walk-ins for emergencies during clinic hours. Calling ahead is strongly recommended so we can prepare for your arrival, assign you to an emergency slot, and give you first-aid advice on the phone. Walk-ins without a prior call may have a longer wait.</p></div></div>
+    <div class="faq-item"><button class="faq-q"><span>Is emergency dental treatment covered by insurance?</span><div class="faq-icon">+</div></button><div class="faq-a"><p>Most dental insurance policies cover emergency exams and treatment, often at the same rate as regular appointments. After-hours surcharges may or may not be covered depending on your plan. We will verify your insurance before treatment and provide a clear cost estimate. We also offer payment plans for uninsured patients so that cost is never a barrier to urgent care.</p></div></div>
+    <div class="faq-item"><button class="faq-q"><span>When should I go to the ER instead of a dentist?</span><div class="faq-icon">+</div></button><div class="faq-a"><p>Go to the emergency room immediately if you have: facial swelling that's affecting your ability to breathe or swallow, uncontrolled bleeding that won't stop despite pressure, jaw fracture or dislocation, or a fever above 101°F with dental pain (sign of spreading infection). For all other dental emergencies, calling us first is faster and more appropriate.</p></div></div>
+  </div>
+</section>
+
+<section id="cta-contact">
+  <div class="hero-bg-shapes"><div class="shape shape-1"></div><div class="shape shape-2"></div></div>
+  <div class="cta-contact-grid">
+    <div class="cta-info reveal-left">
+      <span class="section-tag">Get Help Now</span>
+      <h2 class="section-title">Don't Suffer — We're Here for You</h2>
+      <p class="section-sub">Call us now for the fastest response, or fill in the form for a same-day callback. Dental pain deserves urgent attention.</p>
+      <div class="contact-details">
+        <div class="contact-item"><div class="contact-icon">📞</div><div><h4>Emergency Line</h4><p>(212) 555-0198</p></div></div>
+        <div class="contact-item"><div class="contact-icon">📍</div><div><h4>Location</h4><p>123 Bright Street, Suite 400<br>New York, NY 10001</p></div></div>
+        <div class="contact-item"><div class="contact-icon">🕐</div><div><h4>Hours</h4><p>Mon–Fri: 8am–7pm · Sat: 9am–5pm<br>After-hours line available</p></div></div>
+      </div>
+    </div>
+    <div class="contact-form-wrap reveal-right">
+      <div class="form-title">Request Emergency Appointment</div>
+      <form id="appointmentForm" novalidate>
+        <div class="form-row">
+          <div class="form-group"><label for="fname">First Name *</label><input type="text" id="fname" placeholder="Jane" required /></div>
+          <div class="form-group"><label for="lname">Last Name *</label><input type="text" id="lname" placeholder="Smith" required /></div>
+        </div>
+        <div class="form-row">
+          <div class="form-group"><label for="email">Email *</label><input type="email" id="email" placeholder="jane@example.com" required /></div>
+          <div class="form-group"><label for="phone">Phone *</label><input type="tel" id="phone" placeholder="(212) 555-0100" /></div>
+        </div>
+        <div class="form-group"><label for="service">Emergency Type</label>
+          <select id="service"><option value="Emergency Care" selected>Emergency Care</option><option>Severe Toothache</option><option>Knocked-Out Tooth</option><option>Broken Tooth</option><option>Lost Crown or Filling</option><option>Abscess / Swelling</option><option>Other Emergency</option></select>
+        </div>
+        <div class="form-group"><label for="message">Describe Your Emergency *</label><textarea id="message" placeholder="Briefly describe your symptoms, pain level (1–10), and when it started…"></textarea></div>
+        <button type="submit" class="btn btn-red form-submit">🚨 Request Emergency Appointment</button>
+      </form>
+      <div class="form-success" id="formSuccess"><span class="check">🚨</span><strong>Request received — we'll call you back within 30 minutes!</strong><br><span style="font-size:.88rem;color:var(--gray-500);font-weight:400;">For immediate help, call (212) 555-0198.</span></div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-grid">
+    <div class="footer-brand"><a class="nav-logo" href="bright-smile-dental.html"><div class="logo-icon">🦷</div>Bright<span>Smile</span></a><p>Dedicated to delivering exceptional dental care in a warm, welcoming environment.</p><div class="footer-social"><a class="social-btn" href="#">f</a><a class="social-btn" href="#">in</a><a class="social-btn" href="#">𝕏</a><a class="social-btn" href="#">▶</a></div></div>
+    <div class="footer-col"><h4>Services</h4><ul><li><a href="teeth-cleaning.html">Teeth Cleaning</a></li><li><a href="teeth-whitening.html">Teeth Whitening</a></li><li><a href="dental-implants.html">Dental Implants</a></li><li><a href="braces-aligners.html">Braces &amp; Aligners</a></li><li><a href="emergency-care.html">Emergency Care</a></li><li><a href="cosmetic-dentistry.html">Cosmetic Dentistry</a></li></ul></div>
+    <div class="footer-col"><h4 data-en="Clinic" data-el="Κλινική">Clinic</h4><ul><li><a href="about-us.html" data-en="About Us" data-el="Σχετικά με εμάς">About Us</a></li><li><a href="our-team.html" data-en="Our Team" data-el="Η Ομάδα μας">Our Team</a></li><li><a href="patient-reviews.html" data-en="Patient Reviews" data-el="Κριτικές Ασθενών">Patient Reviews</a></li><li><a href="insurance-payment.html" data-en="Insurance &amp; Payment" data-el="Ασφάλεια &amp; Πληρωμές">Insurance &amp; Payment</a></li><li><a href="patient-portal.html" data-en="Patient Portal" data-el="Πύλη Ασθενών">Patient Portal</a></li></ul></div>
+    <div class="footer-col"><h4>Opening Hours</h4><div class="footer-hours"><div class="hour-row"><span class="day">Mon – Wed</span><span class="time">8am – 7pm</span></div><div class="hour-row"><span class="day">Thu – Fri</span><span class="time">8am – 6pm</span></div><div class="hour-row"><span class="day">Saturday</span><span class="time">9am – 5pm</span></div><div class="hour-row"><span class="day">Sunday</span><span class="time">After-hours line only</span></div></div></div>
+  </div>
+  <div class="footer-bottom"><span>© 2026 Bright Smile Dental. All rights reserved.</span><span><a href="#">Privacy Policy</a> &nbsp;·&nbsp; <a href="#">Terms of Service</a></span></div>
+</footer>
+<button id="scrollTop">↑</button>
+<script>
+  let lang = localStorage.getItem('bsd-lang') || 'en';
+  function toggleLang() { lang = lang === 'en' ? 'el' : 'en'; localStorage.setItem('bsd-lang', lang); applyLang(); }
+  function applyLang() {
+    document.querySelectorAll('[data-en]').forEach(el => {
+      if (el.querySelector('[data-en]')) return;
+      const val = el.getAttribute('data-' + lang) || el.getAttribute('data-en');
+      if (val && val.includes('<')) el.innerHTML = val; else el.textContent = val || '';
+    });
+    document.querySelectorAll('[data-en-ph]').forEach(el => { el.placeholder = el.getAttribute('data-' + lang + '-ph') || el.getAttribute('data-en-ph'); });
+    const btn = document.getElementById('langToggle'); if (btn) btn.textContent = lang === 'en' ? 'ΕΛ' : 'EN';
+    document.documentElement.lang = lang === 'el' ? 'el' : 'en';
+  }
+  if (lang === 'el') applyLang();
+
+  const navbar = document.getElementById('navbar');
+  window.addEventListener('scroll', () => { navbar.classList.toggle('scrolled', window.scrollY > 40); document.getElementById('scrollTop').classList.toggle('show', window.scrollY > 400); }, { passive: true });
+  const hamburger = document.getElementById('hamburger'); const navMenu = document.getElementById('navMenu');
+  hamburger.addEventListener('click', () => { hamburger.classList.toggle('open'); navMenu.classList.toggle('open'); });
+  navMenu.querySelectorAll('a').forEach(a => a.addEventListener('click', () => { hamburger.classList.remove('open'); navMenu.classList.remove('open'); }));
+  const observer = new IntersectionObserver(entries => entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); }), { threshold: 0.12 });
+  document.querySelectorAll('.reveal, .reveal-left, .reveal-right').forEach(el => observer.observe(el));
+  document.getElementById('scrollTop').addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+  document.querySelectorAll('.faq-item').forEach(item => { item.querySelector('.faq-q').addEventListener('click', () => { const isOpen = item.classList.contains('open'); document.querySelectorAll('.faq-item').forEach(i => i.classList.remove('open')); if (!isOpen) item.classList.add('open'); }); });
+  document.getElementById('appointmentForm').addEventListener('submit', function(e) { e.preventDefault(); const fname = document.getElementById('fname').value.trim(); const email = document.getElementById('email').value.trim(); if (!fname || !email) { [document.getElementById('fname'), document.getElementById('email')].forEach(el => { if (!el.value.trim()) { el.style.borderColor = '#ef4444'; el.addEventListener('input', () => el.style.borderColor = '', { once: true }); } }); return; } this.style.display = 'none'; document.getElementById('formSuccess').style.display = 'block'; });
+</script>
+</body>
+</html>
